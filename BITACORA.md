@@ -175,6 +175,8 @@ Ronda 20. La curva por gama del coste estimado y la reputación (peso 1,3) consi
 
 Ronda 21. Frente a r20_coste, la curva de reputación por gama (peso 1,5) logró **54,822539** en r21_reputacion. Dos descartes, treinta y cinco acumulados.
 
+Ronda 22. Tres intentos sin mejora, treinta y ocho descartes acumulados.
+
 ### Próximas entradas
 
 Registrar por fecha la versión de partida, el cambio probado, el nombre del CSV, el RMSE publicado en Presencial y la decisión de conservar o descartar la variante. Mantener la última mejor versión como referencia en la siguiente ronda.
