@@ -2,7 +2,7 @@
 
 ## 30 de noviembre de 2026
 
-**Mejor RMSE oficial: 54,108326.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
+**Mejor RMSE oficial: 54,108290.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
 
 [Evaluador oficial](https://ic2526p1.streamlit.app/) · [Modelo de partida del repositorio](https://github.com/Liria18/practica-ic/tree/2e26e621f5b92763d5d396b0cd53bd11d2d1a95d)
 
@@ -530,6 +530,8 @@ Ronda 197. Tres agrupaciones del cambio entre r129_flete y r143_mezcla empeoraro
 Ronda 198. Desde r192_p98, intervalo r121_reputacion a r139_kilo, peso 0,45. r198_pais al percentil 98 obtuvo 54,108326 y r198_gama al 98,5 obtuvo 54,108478. Un descarte, 324 acumulados.
 
 Ronda 199. Tres variantes con menor peso no superaron r198_pais. Descartes acumulados: 327.
+
+Ronda 200. Desde r198_pais, r200_pais reforzó el exceso del cambio de r121_reputacion a r139_kilo por país, percentil 98, peso adicional 0,25. Obtuvo 54,108290. Dos descartes, 329 acumulados. Fin de las pruebas por indicación de Alberto al completar la ronda 200.
 
 ### Próximas entradas
 
