@@ -283,6 +283,8 @@ Ronda 74. Desde r73_material, los percentiles por material de envío unitario y 
 
 Ronda 75. Tres intentos sin mejora. Se conserva r74_neto con ciento veintitrés descartes acumulados.
 
+Ronda 76. Tres intentos sin mejora. Se conserva r74_neto con ciento veintiséis descartes acumulados.
+
 ### Próximas entradas
 
 Registrar por fecha la versión de partida, el cambio probado, el nombre del CSV, el RMSE publicado en Presencial y la decisión de conservar o descartar la variante. Mantener la última mejor versión como referencia en la siguiente ronda.
