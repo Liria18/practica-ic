@@ -2,7 +2,7 @@
 
 ## 30 de noviembre de 2026
 
-**Mejor RMSE oficial: 54,246634.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
+**Mejor RMSE oficial: 54,233639.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
 
 [Evaluador oficial](https://ic2526p1.streamlit.app/) · [Modelo de partida del repositorio](https://github.com/Liria18/practica-ic/tree/2e26e621f5b92763d5d396b0cd53bd11d2d1a95d)
 
@@ -384,6 +384,8 @@ Ronda 124. Desde r123_intenso, todas las variantes usaron el percentil 99 en la 
 Ronda 125. Tres variantes de corrección por peso del producto desde r124_peso. Ninguna superó la referencia. Descartes acumulados: 197.
 
 Ronda 126. Desde r124_peso, r126_arbol usó los percentiles dentro de cada gama de la predicción del árbol dividida por la predicción base y de la reputación. Con cola baja al percentil 99 y peso 9 obtuvo 54,246634. Dos variantes empeoraron. Descartes acumulados: 199.
+
+Ronda 127. Desde r126_arbol se mantuvieron la predicción relativa del árbol y la cola baja al percentil 99. Por gama con reputación, r127_refuerzo (peso adicional 28) logró 54,233639. Por gama con valoración, r127_nota (peso 13) obtuvo 54,242102. Por país con reputación, r127_arbolpais (peso 13) obtuvo 54,243188. Descartes acumulados: 199.
 
 ### Próximas entradas
 
