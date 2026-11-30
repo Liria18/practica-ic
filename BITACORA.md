@@ -157,6 +157,8 @@ Ronda 11. Desde r10_descuento, descuento por indicador de promoción (peso 1,5) 
 
 Ronda 12. Desde r11_promocion, reforzar descuento por promoción (peso adicional 3,5) logró **54,947036** en r12_promo. Margen y descuento por promoción (peso 2) dio 54,964474 en r12_margen. Un descarte, diecisiete acumulados.
 
+Ronda 13. Tres descartes, veinte acumulados. Vigésimo descarte: las curvas de margen y descuento por material con peso 1,5 dieron 54,965907 frente a 54,947036.
+
 ### Próximas entradas
 
 Registrar por fecha la versión de partida, el cambio probado, el nombre del CSV, el RMSE publicado en Presencial y la decisión de conservar o descartar la variante. Mantener la última mejor versión como referencia en la siguiente ronda.
