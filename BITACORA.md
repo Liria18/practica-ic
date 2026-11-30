@@ -2,7 +2,7 @@
 
 ## 30 de noviembre de 2026
 
-**Mejor RMSE oficial: 54,456322.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
+**Mejor RMSE oficial: 54,451239.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
 
 [Evaluador oficial](https://ic2526p1.streamlit.app/) · [Modelo de partida del repositorio](https://github.com/Liria18/practica-ic/tree/2e26e621f5b92763d5d396b0cd53bd11d2d1a95d)
 
@@ -260,6 +260,8 @@ Ronda 62. Tres descartes, cien acumulados. Centésimo descarte: desde r60_materi
 Ronda 63. Se conserva r60_material tras tres intentos sin mejora. Ciento tres descartes acumulados.
 
 Ronda 64. Desde r60_material, expresar reseñas y descuento en euros como percentiles dentro de cada categoría para estimar la cola baja (umbral 85, peso 2) dio **54,456322** en r64_resenas. Dos descartes, ciento cinco acumulados. Generador: experimentos/percentiles_grupo.py.
+
+Ronda 65. Desde r64_resenas, tres ajustes de cola baja con peso 2 mejoraron la referencia. Reseñas y margen en euros por gama (percentil 85) lograron **54,451239** en r65_gama; reseñas y descuento en euros por canal (85), 54,453589 en r65_canal; reseñas y precio por unidad de peso por marca (90), 54,455818 en r65_marca. Ciento cinco descartes acumulados.
 
 ### Próximas entradas
 
