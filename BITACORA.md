@@ -143,6 +143,8 @@ Ronda 4. Dos mejoras desde r03_sesgo: ponderar la regresión logarítmica por co
 
 Ronda 5. Calibrar los residuos por material y gama con intensidad 0,7 redujo el RMSE de r04_gamma a **55,173459** (r05_material). Dos intentos sin mejora, siete acumulados.
 
+Ronda 6. Tres intentos sin mejora, diez acumulados. Décimo descarte: sumar al ganador anterior el 60 % de la corrección por material y categoría produjo 55,239828, un empeoramiento de 0,066369 frente a 55,173459. Se conserva r05_material.
+
 ### Próximas entradas
 
 Registrar por fecha la versión de partida, el cambio probado, el nombre del CSV, el RMSE publicado en Presencial y la decisión de conservar o descartar la variante. Mantener la última mejor versión como referencia en la siguiente ronda.
