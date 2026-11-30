@@ -2,7 +2,7 @@
 
 ## 30 de noviembre de 2026
 
-**Mejor RMSE oficial: 54,524030.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
+**Mejor RMSE oficial: 54,514023.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
 
 [Evaluador oficial](https://ic2526p1.streamlit.app/) · [Modelo de partida del repositorio](https://github.com/Liria18/practica-ic/tree/2e26e621f5b92763d5d396b0cd53bd11d2d1a95d)
 
@@ -234,6 +234,8 @@ Ronda 49. Se restablece el objetivo de 50,0000. Desde r48_margen, el envío por 
 Ronda 50. Desde r49_envio, reforzar el coste de envío por temporada (cola baja, percentil 90, peso adicional 4) dio **54,537279** en r50_envio. Usar la valoración por temporada (mismo umbral, peso 2) obtuvo 54,542394 en r50_valor. Un descarte, setenta y ocho acumulados.
 
 Ronda 51. Desde r50_envio, la cola alta por coste de envío y valoración (percentil 95, peso 1,5) obtuvo **54,524030** en r51_envio. Dos descartes, ochenta acumulados. Octogésimo descarte: la cola baja por reseñas y coste de envío (percentil 92, peso 2) produjo 54,543941, un deterioro de 0,006662 frente a la referencia.
+
+Ronda 52. Desde r51_envio, la cola alta por envío relativo y valoración (percentil 95, peso 2) alcanzó **54,514023** en r52_relativo. Dos descartes, ochenta y dos acumulados.
 
 ### Próximas entradas
 
