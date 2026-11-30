@@ -2,7 +2,7 @@
 
 ## 30 de noviembre de 2026
 
-**Mejor RMSE oficial: 54,223476.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
+**Mejor RMSE oficial: 54,219489.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
 
 [Evaluador oficial](https://ic2526p1.streamlit.app/) · [Modelo de partida del repositorio](https://github.com/Liria18/practica-ic/tree/2e26e621f5b92763d5d396b0cd53bd11d2d1a95d)
 
@@ -392,6 +392,8 @@ Ronda 128. Desde r127_refuerzo, cola baja al percentil 99 con predicción relati
 Ronda 129. Desde r128_refuerzo, r129_flete por gama con predicción relativa del árbol y flete unitario (percentil 99, cola baja, peso 15) obtuvo 54,223476. Descarte 200: r129_alta, árbol relativo y reputación por gama, percentil 99 de cola alta con peso 4, obtuvo 54,258482, empeorando 0,033899 frente a la referencia. La corrección de cola alta no se incorporó. Dos descartes en la ronda, 201 acumulados.
 
 Ronda 130. Se probaron tres cambios en la corrección por flete desde r129_flete. Ninguno superó la referencia. Descartes acumulados: 204.
+
+Ronda 131. Desde r129_flete, las tres correcciones usaron la predicción relativa del árbol por gama, cola baja al percentil 99 y peso 12. r131_margen con margin alcanzó 54,219489. Dos variantes empeoraron. Descartes acumulados: 206.
 
 ### Próximas entradas
 
