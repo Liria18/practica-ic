@@ -305,6 +305,8 @@ Ronda 85. Desde r83_material, ajustar la cola alta por reseñas y coste estimado
 
 Ronda 86. Tres intentos sin mejora, ciento cuarenta descartes acumulados. Descarte 140: sumar al ganador por país el ajuste de reseñas y coste estimado por material (cola alta, percentil 96, peso 1,5) obtuvo 54,343243, un deterioro de 0,002446 frente a r85_pais.
 
+Ronda 87. Tres intentos sin mejora. Se conserva r85_pais con ciento cuarenta y tres descartes acumulados.
+
 ### Próximas entradas
 
 Registrar por fecha la versión de partida, el cambio probado, el nombre del CSV, el RMSE publicado en Presencial y la decisión de conservar o descartar la variante. Mantener la última mejor versión como referencia en la siguiente ronda.
