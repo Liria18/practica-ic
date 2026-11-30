@@ -2,7 +2,7 @@
 
 ## 30 de noviembre de 2026
 
-**Mejor RMSE oficial: 54,319384.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
+**Mejor RMSE oficial: 54,317329.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
 
 [Evaluador oficial](https://ic2526p1.streamlit.app/) · [Modelo de partida del repositorio](https://github.com/Liria18/practica-ic/tree/2e26e621f5b92763d5d396b0cd53bd11d2d1a95d)
 
@@ -340,6 +340,8 @@ Ronda 102. Desde r101_promo, sumar el ajuste por material de peso y valoración 
 Ronda 103. Tres intentos sin mejora. Descarte 180: desde r102_material, añadir la corrección de peso y valoración por canal para precios altos (percentil 98, peso 1,5) obtuvo 54,322617, un deterioro de 0,001971. Ciento ochenta descartes acumulados.
 
 Ronda 104. Desde r102_material, el ajuste de cola baja con envío relativo y descuento en euros (percentil 97, peso 2) obtuvo **54,319384** por gama en r104_gama, 54,319751 por material en r104_material y 54,320413 por país en r104_pais. Ciento ochenta descartes acumulados.
+
+Ronda 105. Desde r104_gama, reforzar la corrección de cola baja por envío relativo y descuento en euros dentro de la gama (percentil 97, peso adicional 4) logró **54,317329** en r105_fuerza. Con peso 2, añadir material dio 54,318604 en r105_material y canal dio 54,318163 en r105_canal. Ciento ochenta descartes acumulados.
 
 ### Próximas entradas
 
