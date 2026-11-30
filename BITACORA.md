@@ -253,6 +253,8 @@ Ronda 59. Desde r57_alto, el precio por unidad de peso para la cola alta (percen
 
 Ronda 60. Desde r59_gama, añadir el ajuste por material del precio por unidad de peso (cola alta, percentil 95, peso 1,5) obtuvo **54,458109** en r60_material. Dos descartes, noventa y cuatro acumulados.
 
+Ronda 61. Tres intentos sin mejora. Se conserva r60_material y se alcanzan noventa y siete descartes acumulados.
+
 ### Próximas entradas
 
 Registrar por fecha la versión de partida, el cambio probado, el nombre del CSV, el RMSE publicado en Presencial y la decisión de conservar o descartar la variante. Mantener la última mejor versión como referencia en la siguiente ronda.
