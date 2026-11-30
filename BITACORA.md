@@ -391,6 +391,8 @@ Ronda 128. Desde r127_refuerzo, cola baja al percentil 99 con predicción relati
 
 Ronda 129. Desde r128_refuerzo, r129_flete por gama con predicción relativa del árbol y flete unitario (percentil 99, cola baja, peso 15) obtuvo 54,223476. Descarte 200: r129_alta, árbol relativo y reputación por gama, percentil 99 de cola alta con peso 4, obtuvo 54,258482, empeorando 0,033899 frente a la referencia. La corrección de cola alta no se incorporó. Dos descartes en la ronda, 201 acumulados.
 
+Ronda 130. Se probaron tres cambios en la corrección por flete desde r129_flete. Ninguno superó la referencia. Descartes acumulados: 204.
+
 ### Próximas entradas
 
 Registrar por fecha la versión de partida, el cambio probado, el nombre del CSV, el RMSE publicado en Presencial y la decisión de conservar o descartar la variante. Mantener la última mejor versión como referencia en la siguiente ronda.
