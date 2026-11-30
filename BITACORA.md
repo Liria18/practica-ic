@@ -2,7 +2,7 @@
 
 ## 30 de noviembre de 2026
 
-**Mejor RMSE oficial: 54,134438.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
+**Mejor RMSE oficial: 54,133518.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
 
 [Evaluador oficial](https://ic2526p1.streamlit.app/) · [Modelo de partida del repositorio](https://github.com/Liria18/practica-ic/tree/2e26e621f5b92763d5d396b0cd53bd11d2d1a95d)
 
@@ -456,6 +456,8 @@ Ronda 160. Desde r157_refuerzo se probaron tres correcciones por canal y promoci
 Ronda 161. r161_mezcla promedió por id un 85 % de r157_refuerzo y un 15 % de r156_neto. Alcanzó 54,135903. Dos ajustes por agrupación empeoraron. Descartes acumulados: 255.
 
 Ronda 162. Desde r161_mezcla, percentil 99,9 de cola baja, peso 45 por canal y promoción. Con margen_neto, r162_cola y diferencia_cola obtuvo 54,134438, mientras que r162_opinion con reputación obtuvo 54,135071. Una variante empeoró. Descartes acumulados: 256.
+
+Ronda 163. Desde r162_cola por canal y promoción con diferencia_cola. r163_refuerzo y r163_amplio con margen_neto obtuvieron 54,134351 (percentil 99,9, peso adicional 90) y 54,133518 (percentil 99,8, peso 50). r163_margen con margen al percentil 99,9 y peso 50 obtuvo 54,134114. Descartes acumulados: 256.
 
 ### Próximas entradas
 
