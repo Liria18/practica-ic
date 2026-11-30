@@ -2,7 +2,7 @@
 
 ## 30 de noviembre de 2026
 
-**Mejor RMSE oficial: 54,403373.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
+**Mejor RMSE oficial: 54,400037.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
 
 [Evaluador oficial](https://ic2526p1.streamlit.app/) · [Modelo de partida del repositorio](https://github.com/Liria18/practica-ic/tree/2e26e621f5b92763d5d396b0cd53bd11d2d1a95d)
 
@@ -274,6 +274,8 @@ Ronda 69. Tres intentos sin mejora. Se conserva r68_fuerza con ciento doce desca
 Ronda 70. Tres intentos sin mejora. Se conserva r68_fuerza con ciento quince descartes acumulados.
 
 Ronda 71. Tres intentos sin mejora, ciento dieciocho descartes acumulados.
+
+Ronda 72. Desde r68_fuerza, ajustar los precios bajos con reseñas y margen en euros relativos al grupo (peso 1,5) obtuvo **54,400037** por material (percentil 85, r72_material), 54,403336 por promoción (90, r72_promocion) y 54,400719 por país (85, r72_pais). Ciento dieciocho descartes acumulados.
 
 ### Próximas entradas
 
