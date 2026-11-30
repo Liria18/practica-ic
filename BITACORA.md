@@ -381,6 +381,8 @@ Ronda 123. Desde r122_extremo con flete unitario y reputación en la cola baja: 
 
 Ronda 124. Desde r123_intenso, todas las variantes usaron el percentil 99 en la cola baja y la reputación. Con flete unitario, r124_gama por gama (peso adicional 20) obtuvo 54,252666 y r124_pais por país (peso 18) obtuvo 54,252483. Con peso del producto en kg, r124_peso por gama (peso del ajuste 18) llegó a 54,252011. Descartes acumulados: 194.
 
+Ronda 125. Tres variantes de corrección por peso del producto desde r124_peso. Ninguna superó la referencia. Descartes acumulados: 197.
+
 ### Próximas entradas
 
 Registrar por fecha la versión de partida, el cambio probado, el nombre del CSV, el RMSE publicado en Presencial y la decisión de conservar o descartar la variante. Mantener la última mejor versión como referencia en la siguiente ronda.
