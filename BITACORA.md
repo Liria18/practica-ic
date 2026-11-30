@@ -247,6 +247,8 @@ Ronda 56. Desde r55_margen, reforzar precio por unidad de peso y margen en euros
 
 Ronda 57. Desde r56_intensidad, ajustar el exceso sobre el percentil 98 por gama con precio por unidad de peso y margen en euros (peso 2) obtuvo **54,478281** en r57_alto. Dos descartes, ochenta y ocho acumulados.
 
+Ronda 58. Tres variantes sin mejora; se conserva r57_alto. Noventa y un descartes acumulados.
+
 ### Próximas entradas
 
 Registrar por fecha la versión de partida, el cambio probado, el nombre del CSV, el RMSE publicado en Presencial y la decisión de conservar o descartar la variante. Mantener la última mejor versión como referencia en la siguiente ronda.
