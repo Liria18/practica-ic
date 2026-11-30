@@ -2,7 +2,7 @@
 
 ## 30 de noviembre de 2026
 
-**Mejor RMSE oficial: 54,131528.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
+**Mejor RMSE oficial: 54,127882.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
 
 [Evaluador oficial](https://ic2526p1.streamlit.app/) · [Modelo de partida del repositorio](https://github.com/Liria18/practica-ic/tree/2e26e621f5b92763d5d396b0cd53bd11d2d1a95d)
 
@@ -474,6 +474,8 @@ Ronda 169. Desde r163_amplio se probaron tres cruces del canal de venta con la p
 Ronda 170. Se atenuaron los mayores cambios relativos de r163_amplio respecto de dos antecesores. Ninguna de tres variantes superó la referencia. Descartes acumulados: 277.
 
 Ronda 171. Desde r163_amplio, se reforzó un 25 % la parte del cambio relativo que excede en magnitud el percentil 90 de los cambios absolutos, conservando el signo y expresando el ajuste en euros con la predicción del antecesor. r171_reciente usó r151_q997 y obtuvo 54,132287. r171_largo usó r139_kilo y obtuvo 54,131528. Un refuerzo global empeoró. Descartes acumulados: 278.
+
+Ronda 172. Desde r171_largo se añadió la parte del cambio relativo entre r139_kilo y r163_amplio que excedía el umbral absoluto indicado, en euros de r139_kilo y con el signo original. r172_refuerzo al percentil 90 con peso adicional 0,65 obtuvo 54,127882. r172_extremo al 98 con peso 0,65 obtuvo 54,129501 y r172_amplio al 80 con peso 0,25 obtuvo 54,128781. Descartes acumulados: 278.
 
 ### Próximas entradas
 
