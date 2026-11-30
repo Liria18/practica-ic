@@ -449,6 +449,8 @@ Ronda 157. Desde r156_neto, r157_refuerzo aplicó peso adicional 140 a precio po
 
 Ronda 158. Desde r157_refuerzo se probaron tres medidas de envío junto con el factor de margen y descuento. Ninguna superó la referencia. Descartes acumulados: 247.
 
+Ronda 159. Desde r157_refuerzo se probaron tres agrupaciones del precio por peso y el factor de margen y descuento. Ninguna superó la referencia. Descartes acumulados: 250.
+
 ### Próximas entradas
 
 Registrar por fecha la versión de partida, el cambio probado, el nombre del CSV, el RMSE publicado en Presencial y la decisión de conservar o descartar la variante. Mantener la última mejor versión como referencia en la siguiente ronda.
