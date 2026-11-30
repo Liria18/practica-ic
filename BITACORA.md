@@ -299,6 +299,8 @@ Ronda 82. Desde r81_temporada, reforzar el ajuste estacional de cola baja por en
 
 Ronda 83. Desde r82_temporada, sumar la corrección de cola baja por envío y margen en euros relativos al material (percentil 96, peso 3) logró **54,349553** en r83_material. Dos descartes, ciento treinta y cuatro acumulados.
 
+Ronda 84. Tres intentos sin mejora. Se conserva r83_material con ciento treinta y siete descartes acumulados.
+
 ### Próximas entradas
 
 Registrar por fecha la versión de partida, el cambio probado, el nombre del CSV, el RMSE publicado en Presencial y la decisión de conservar o descartar la variante. Mantener la última mejor versión como referencia en la siguiente ronda.
