@@ -2,7 +2,7 @@
 
 ## 30 de noviembre de 2026
 
-**Mejor RMSE oficial: 54,969977.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
+**Mejor RMSE oficial: 54,947036.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
 
 [Evaluador oficial](https://ic2526p1.streamlit.app/) · [Modelo de partida del repositorio](https://github.com/Liria18/practica-ic/tree/2e26e621f5b92763d5d396b0cd53bd11d2d1a95d)
 
@@ -154,6 +154,8 @@ Ronda 9. Desde r08_intensidad, reforzar las curvas por canal (peso adicional 2,4
 Ronda 10. Primera bajada de 55. Desde r09_canal, margen y descuento (peso adicional 4) logró 54,991667 en r10_canal. El descuento por canal (peso 2,5) logró **54,990247** en r10_descuento. Un descarte, catorce acumulados.
 
 Ronda 11. Desde r10_descuento, descuento por indicador de promoción (peso 1,5) obtuvo **54,969977** en r11_promocion. Dos descartes, dieciséis acumulados.
+
+Ronda 12. Desde r11_promocion, reforzar descuento por promoción (peso adicional 3,5) logró **54,947036** en r12_promo. Margen y descuento por promoción (peso 2) dio 54,964474 en r12_margen. Un descarte, diecisiete acumulados.
 
 ### Próximas entradas
 
