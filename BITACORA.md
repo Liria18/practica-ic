@@ -2,7 +2,7 @@
 
 ## 30 de noviembre de 2026
 
-**Mejor RMSE oficial: 54,772478.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
+**Mejor RMSE oficial: 54,741312.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
 
 [Evaluador oficial](https://ic2526p1.streamlit.app/) · [Modelo de partida del repositorio](https://github.com/Liria18/practica-ic/tree/2e26e621f5b92763d5d396b0cd53bd11d2d1a95d)
 
@@ -184,6 +184,8 @@ Ronda 24. Desde r23_comercial, la interacción entre valoración y descuento en 
 Ronda 25. La magnitud de la cola baja según reputación y descuento en euros (percentil 85 del precio relativo invertido, peso 1,5) logró **54,795488** en r25_rebaja desde r24_valor. Dos descartes, cuarenta y cuatro acumulados. En adelante se detalla un descarte de cada veinte.
 
 Ronda 26. Tres mejoras frente a r25_rebaja. Añadir 2,5 veces la misma corrección de cola baja produjo **54,772478** en r26_rebaja. La cola baja por flete relativo y coste estimado (percentil 85, peso 1,5) obtuvo 54,786177 en r26_flete. Por valoración y descuento (percentil 90, peso 1,5) dio 54,794699 en r26_rating. Se mantienen cuarenta y cuatro descartes acumulados.
+
+Ronda 27. Desde r26_rebaja, las tres curvas de cola baja (percentil 85) mejoraron. Flete relativo y coste estimado (peso 2) obtuvo 54,763345 en r27_flete; reputación y descuento en euros (peso 5), **54,741312** en r27_rebaja; reseñas y descuento en euros (peso 2), 54,755688 en r27_volumen. Cuarenta y cuatro descartes acumulados.
 
 ### Próximas entradas
 
