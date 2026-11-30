@@ -2,7 +2,7 @@
 
 ## 30 de noviembre de 2026
 
-**Mejor RMSE oficial: 54,120424.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
+**Mejor RMSE oficial: 54,119427.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
 
 [Evaluador oficial](https://ic2526p1.streamlit.app/) · [Modelo de partida del repositorio](https://github.com/Liria18/practica-ic/tree/2e26e621f5b92763d5d396b0cd53bd11d2d1a95d)
 
@@ -496,6 +496,8 @@ Ronda 180. Desde r179_medio, con cambios de r148_extremo a r163_amplio y peso ad
 Ronda 181. Desde r180_pais, con cambios de r148_extremo a r163_amplio y peso adicional 0,8 por país, r181_p97 al percentil 97 obtuvo 54,121781 y r181_p98 al 98 obtuvo 54,121578. Una variante empeoró. Descartes acumulados: 294.
 
 Ronda 182. Desde r181_p98, cambios relativos de r148_extremo a r163_amplio y peso adicional 1,2 por país. r182_p98 al percentil 98 obtuvo 54,120424 y r182_p985 al 98,5 obtuvo 54,121566. Una variante empeoró. Descartes acumulados: 295.
+
+Ronda 183. Desde r182_p98, cambios relativos de r148_extremo a r163_amplio al percentil 98 y peso adicional 1,6. r183_pais obtuvo 54,119427 por país y r183_gama obtuvo 54,120097 por gama. Una variante empeoró. Descartes acumulados: 296.
 
 ### Próximas entradas
 
