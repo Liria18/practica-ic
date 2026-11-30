@@ -2,7 +2,7 @@
 
 ## 30 de noviembre de 2026
 
-**Mejor RMSE oficial: 54,564763.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
+**Mejor RMSE oficial: 54,559142.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
 
 [Evaluador oficial](https://ic2526p1.streamlit.app/) · [Modelo de partida del repositorio](https://github.com/Liria18/practica-ic/tree/2e26e621f5b92763d5d396b0cd53bd11d2d1a95d)
 
@@ -224,6 +224,8 @@ Ronda 44. Desde r43_flete, añadir la cola baja por margen en euros y categoría
 Ronda 45. Desde r44_margen, el descuento relativo por categoría para la cola baja (percentil 90, peso 1,5) logró **54,565324** en r45_descuento. Dos descartes, setenta y uno acumulados.
 
 Ronda 46. Desde r45_descuento, usar el descuento por temporada para la cola baja (percentil 90, peso 1,5) logró **54,564763** en r46_temporada. Dos descartes, setenta y tres acumulados.
+
+Ronda 47. Desde r46_temporada, corregir la cola baja por temporada con margen en euros (percentil 90, peso 1,5) obtuvo **54,559142** en r47_temporada. Con coste de envío, usando el mismo umbral y peso, se obtuvo 54,559271 en r47_envio. Un descarte, setenta y cuatro acumulados.
 
 ### Próximas entradas
 
