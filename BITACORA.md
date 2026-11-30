@@ -521,6 +521,8 @@ Ronda 193. Tres refuerzos adicionales por grupo empeoraron. Descartes acumulados
 
 Ronda 194. Tres agrupaciones del cambio entre r121_reputacion y r133_refuerzo empeoraron. Descartes acumulados: 314.
 
+Ronda 195. Tres agrupaciones del cambio entre r133_refuerzo y r139_kilo empeoraron. Descartes acumulados: 317.
+
 ### Próximas entradas
 
 Registrar por fecha la versión de partida, el cambio probado, el nombre del CSV, el RMSE publicado en Presencial y la decisión de conservar o descartar la variante. Mantener la última mejor versión como referencia en la siguiente ronda.
