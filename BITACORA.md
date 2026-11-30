@@ -519,6 +519,8 @@ Ronda 192. Desde r191_pais, intervalo r121_reputacion a r139_kilo por país, pes
 
 Ronda 193. Tres refuerzos adicionales por grupo empeoraron. Descartes acumulados: 311.
 
+Ronda 194. Tres agrupaciones del cambio entre r121_reputacion y r133_refuerzo empeoraron. Descartes acumulados: 314.
+
 ### Próximas entradas
 
 Registrar por fecha la versión de partida, el cambio probado, el nombre del CSV, el RMSE publicado en Presencial y la decisión de conservar o descartar la variante. Mantener la última mejor versión como referencia en la siguiente ronda.
