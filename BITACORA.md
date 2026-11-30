@@ -2,7 +2,7 @@
 
 ## 30 de noviembre de 2026
 
-**Mejor RMSE oficial: 55,193657.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
+**Mejor RMSE oficial: 55,191327.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
 
 [Evaluador oficial](https://ic2526p1.streamlit.app/) · [Modelo de partida del repositorio](https://github.com/Liria18/practica-ic/tree/2e26e621f5b92763d5d396b0cd53bd11d2d1a95d)
 
@@ -127,15 +127,17 @@ Se conserva severidad_por_precio como nueva base. El ajuste divide cada gama por
 
 [Generador de predicciones](experimentos/desacuerdo_precio.py). Desde la raíz del repositorio y con ella en PYTHONPATH, ejecutar `python experimentos/desacuerdo_precio.py .` tras generar los CSV de la ronda anterior. Archivo ganador: `submissions/severidad_por_precio_Alberto_Conesa.csv`. SHA-256 del envío: d2fb0e3ce73a13cc4caefa578ea7d049365a80a6f1a90830e1b78dd94780fabc.
 
-### Rondas continuas en Presencial (objetivo 55,0000)
+### Rondas continuas en Presencial (objetivo 50,0000)
 
 | Ronda | Variante ganadora | Base | RMSE | Otros intentos sin mejora |
 |---|---|---:|---:|---:|
 | 1 | r01_pesos: añadir de nuevo la corrección por desacuerdo entre modelos | 55,235791 | 55,205267 | 2 |
 
-Ronda 2, dos mejoras frente a 55,205267. Con 0,6 veces el especialista se obtuvo 55,200493 (02_especialista); añadir 1,25 veces la corrección por desacuerdo logró **55,193657** (02_pesos).
+Ronda 2, dos mejoras frente a 55,205267. Con 0,6 veces el especialista se obtuvo 55,200493 (r02_especialista); añadir 1,25 veces la corrección por desacuerdo logró **55,193657** (r02_pesos).
 
 Generador: [rondas.py](experimentos/rondas.py). Parámetros de la ronda 1: severidad_por_precio ponderacion 1 r01_pesos.
+
+Ronda 3. La corrección en euros por decil de precio estimado consiguió **55,191327** frente a 55,193657. Hubo dos intentos adicionales sin mejora (cuatro acumulados). Generador: [calibracion_rondas.py](experimentos/calibracion_rondas.py), con parámetros r02_pesos, sesgo_precio, 1 y r03_sesgo.
 
 ### Próximas entradas
 
