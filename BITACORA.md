@@ -2,7 +2,7 @@
 
 ## 30 de noviembre de 2026
 
-**Mejor RMSE oficial: 54,264857.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
+**Mejor RMSE oficial: 54,261655.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
 
 [Evaluador oficial](https://ic2526p1.streamlit.app/) · [Modelo de partida del repositorio](https://github.com/Liria18/practica-ic/tree/2e26e621f5b92763d5d396b0cd53bd11d2d1a95d)
 
@@ -368,6 +368,8 @@ Ronda 116. Desde r115_fuerza, sumar envío relativo y reseñas por gama (cola ba
 Ronda 117. Desde r116_resenas, añadir envío relativo y valoración por gama (cola baja, percentil 99, peso 12) obtuvo **54,270887** en r117_nota. Con margen neto como segunda variable y peso 18 se obtuvo 54,273805 en r117_neto. Un descarte, ciento ochenta y ocho acumulados.
 
 Ronda 118. Desde r117_nota, el ajuste de cola baja al percentil 99 con flete relativo y valoración mejoró en las tres variantes. Por gama (peso 25, r118_nota) logró 54,264857, por canal (peso 10, r118_canal) 54,268957 y por material (peso 10, r118_material) 54,270269. Se conserva r118_nota. Descartes acumulados por no mejorar la referencia: 188.
+
+Ronda 119. Desde r118_nota, la corrección por gama con flete relativo y valoración al percentil 99 de cola baja (peso adicional 45) alcanzó 54,261655 con r119_gama. Con las mismas variables por canal y peso 30, r119_canal logró 54,262674. Una variante empeoró. Descartes acumulados: 189.
 
 ### Próximas entradas
 
