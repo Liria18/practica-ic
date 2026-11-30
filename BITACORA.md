@@ -517,6 +517,8 @@ Ronda 191. Desde r190_extremo, intervalo r121_reputacion a r139_kilo, percentil 
 
 Ronda 192. Desde r191_pais, intervalo r121_reputacion a r139_kilo por país, peso 2. r192_p97 obtuvo 54,110380, r192_p98 54,108506 y r192_p99 54,110793. Descartes acumulados: 308.
 
+Ronda 193. Tres refuerzos adicionales por grupo empeoraron. Descartes acumulados: 311.
+
 ### Próximas entradas
 
 Registrar por fecha la versión de partida, el cambio probado, el nombre del CSV, el RMSE publicado en Presencial y la decisión de conservar o descartar la variante. Mantener la última mejor versión como referencia en la siguiente ronda.
