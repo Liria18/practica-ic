@@ -2,7 +2,7 @@
 
 ## 30 de noviembre de 2026
 
-**Mejor RMSE oficial: 54,197684.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
+**Mejor RMSE oficial: 54,196979.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
 
 [Evaluador oficial](https://ic2526p1.streamlit.app/) · [Modelo de partida del repositorio](https://github.com/Liria18/practica-ic/tree/2e26e621f5b92763d5d396b0cd53bd11d2d1a95d)
 
@@ -402,6 +402,8 @@ Ronda 133. Desde r132_intenso, r133_refuerzo aplicó peso adicional 60 al ajuste
 Ronda 134. Desde r133_refuerzo, r134_amplio mantuvo árbol relativo y margen por gama, amplió la cola baja al percentil 98 con peso adicional 8 y obtuvo 54,201867. Dos variantes empeoraron. Descartes acumulados: 210.
 
 Ronda 135. Desde r134_amplio con árbol relativo y margen por gama, r135_amplio al percentil 98 de cola baja y peso adicional 20 alcanzó 54,197684. r135_975 al percentil 97,5 con peso 9 obtuvo 54,200725. Una variante empeoró. Descartes acumulados: 211.
+
+Ronda 136. Desde r135_amplio, r136_margen reforzó con peso adicional 20 la corrección por gama con predicción relativa del árbol y margen, cola baja al percentil 98. Obtuvo 54,196979. Dos variantes empeoraron. Descartes acumulados: 213.
 
 ### Próximas entradas
 
