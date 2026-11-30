@@ -2,7 +2,7 @@
 
 ## 30 de noviembre de 2026
 
-**Mejor RMSE oficial: 54,571484.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
+**Mejor RMSE oficial: 54,567355.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
 
 [Evaluador oficial](https://ic2526p1.streamlit.app/) · [Modelo de partida del repositorio](https://github.com/Liria18/practica-ic/tree/2e26e621f5b92763d5d396b0cd53bd11d2d1a95d)
 
@@ -218,6 +218,8 @@ Ronda 41. Desde r40_gama, usar el coste de envío relativo por canal para la col
 Ronda 42. Desde r41_canal, el descuento en euros por categoría para la cola baja (percentil 90, peso 1,5) obtuvo **54,578724** en r42_categoria. Dos descartes, sesenta y siete acumulados.
 
 Ronda 43. Desde r42_categoria, tres ajustes por categoría con peso 1,5 mejoraron la referencia. La cola baja por margen neto (percentil 85) logró 54,578256 en r43_neto; la cola baja por margen en euros (percentil 90), 54,576085 en r43_margen; la cola alta por coste de envío unitario (percentil 93), **54,571484** en r43_flete. Sesenta y siete descartes acumulados.
+
+Ronda 44. Desde r43_flete, añadir la cola baja por margen en euros y categoría (percentil 90, peso 2,5) obtuvo **54,567355** en r44_margen. Dos descartes, sesenta y nueve acumulados.
 
 ### Próximas entradas
 
