@@ -2,7 +2,7 @@
 
 ## 30 de noviembre de 2026
 
-**Mejor RMSE oficial: 54,501437.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
+**Mejor RMSE oficial: 54,492075.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
 
 [Evaluador oficial](https://ic2526p1.streamlit.app/) · [Modelo de partida del repositorio](https://github.com/Liria18/practica-ic/tree/2e26e621f5b92763d5d396b0cd53bd11d2d1a95d)
 
@@ -240,6 +240,8 @@ Ronda 52. Desde r51_envio, la cola alta por envío relativo y valoración (perce
 Ronda 53. Frente a r52_relativo, combinar el envío relativo con margen en euros (cola alta, percentil 95, peso 2) dio 54,506787 en r53_margen. Combinarlo con coste estimado usando los mismos parámetros obtuvo **54,502668** en r53_coste. Un descarte, ochenta y tres acumulados.
 
 Ronda 54. Desde r53_coste, añadir envío relativo y margen en euros (percentil 95 de cola alta, peso 1,5) logró **54,501437** en r54_margen. Con margen neto y peso 2 se obtuvo 54,502524 en r54_neto. Un descarte, ochenta y cuatro acumulados.
+
+Ronda 55. Desde r54_margen, combinar precio por unidad de peso con margen en euros (cola alta, percentil 95, peso 1,5) dio **54,492075** en r55_margen. Con envío relativo y los mismos parámetros se obtuvo 54,500090 en r55_envio. Un descarte, ochenta y cinco acumulados.
 
 ### Próximas entradas
 
