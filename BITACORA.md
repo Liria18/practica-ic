@@ -2,7 +2,7 @@
 
 ## 30 de noviembre de 2026
 
-**Mejor RMSE oficial: 54,340797.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
+**Mejor RMSE oficial: 54,339298.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
 
 [Evaluador oficial](https://ic2526p1.streamlit.app/) · [Modelo de partida del repositorio](https://github.com/Liria18/practica-ic/tree/2e26e621f5b92763d5d396b0cd53bd11d2d1a95d)
 
@@ -306,6 +306,8 @@ Ronda 85. Desde r83_material, ajustar la cola alta por reseñas y coste estimado
 Ronda 86. Tres intentos sin mejora, ciento cuarenta descartes acumulados. Descarte 140: sumar al ganador por país el ajuste de reseñas y coste estimado por material (cola alta, percentil 96, peso 1,5) obtuvo 54,343243, un deterioro de 0,002446 frente a r85_pais.
 
 Ronda 87. Tres intentos sin mejora. Se conserva r85_pais con ciento cuarenta y tres descartes acumulados.
+
+Ronda 88. Desde r85_pais, la valoración y el coste estimado relativos al grupo (cola alta, percentil 96, peso 1,5) obtuvieron **54,339298** por país en r88_pais y 54,340070 por temporada en r88_temporada. Un descarte, ciento cuarenta y cuatro acumulados.
 
 ### Próximas entradas
 
