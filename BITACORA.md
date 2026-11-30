@@ -257,6 +257,8 @@ Ronda 61. Tres intentos sin mejora. Se conserva r60_material y se alcanzan noven
 
 Ronda 62. Tres descartes, cien acumulados. Centésimo descarte: desde r60_material, el ajuste de precios bajos con envío por unidad de peso y margen neto (percentil 92, peso 2) produjo 54,465368 frente a 54,458109, un deterioro de 0,007259.
 
+Ronda 63. Se conserva r60_material tras tres intentos sin mejora. Ciento tres descartes acumulados.
+
 ### Próximas entradas
 
 Registrar por fecha la versión de partida, el cambio probado, el nombre del CSV, el RMSE publicado en Presencial y la decisión de conservar o descartar la variante. Mantener la última mejor versión como referencia en la siguiente ronda.
