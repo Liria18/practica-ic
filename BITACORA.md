@@ -503,6 +503,8 @@ Ronda 184. Desde r183_pais, r184_pais reforzó con peso adicional 2 el exceso de
 
 Ronda 185. Desde r184_pais, tres agrupaciones por precio predicho empeoraron. Descarte 300: r185_quintos dividió las predicciones de r148_extremo en quintiles y reforzó con peso 0,45 el exceso sobre el percentil 97 del cambio relativo hasta r163_amplio en cada quintil. Obtuvo 54,119770, un aumento de 0,000719. Descartes acumulados: 301.
 
+Ronda 186. Tres agrupaciones comerciales no mejoraron r184_pais. Descartes acumulados: 304.
+
 ### Próximas entradas
 
 Registrar por fecha la versión de partida, el cambio probado, el nombre del CSV, el RMSE publicado en Presencial y la decisión de conservar o descartar la variante. Mantener la última mejor versión como referencia en la siguiente ronda.
