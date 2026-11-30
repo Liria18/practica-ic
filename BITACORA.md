@@ -423,6 +423,8 @@ Ronda 144. Tres ajustes con valoración sobre r143_mezcla. Ninguno superó la re
 
 Ronda 145. Desde r143_mezcla, tres agrupaciones de descuento en euros y margen. Ninguna superó la referencia. Descartes acumulados: 233.
 
+Ronda 146. Se entrenaron tres correcciones según la probabilidad de subestimar o sobreestimar en más de 50 euros. Ninguna superó r143_mezcla. Descartes acumulados: 236.
+
 ### Próximas entradas
 
 Registrar por fecha la versión de partida, el cambio probado, el nombre del CSV, el RMSE publicado en Presencial y la decisión de conservar o descartar la variante. Mantener la última mejor versión como referencia en la siguiente ronda.
