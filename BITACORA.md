@@ -2,7 +2,7 @@
 
 ## 30 de noviembre de 2026
 
-**Mejor RMSE oficial: 54,462163.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
+**Mejor RMSE oficial: 54,458109.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
 
 [Evaluador oficial](https://ic2526p1.streamlit.app/) · [Modelo de partida del repositorio](https://github.com/Liria18/practica-ic/tree/2e26e621f5b92763d5d396b0cd53bd11d2d1a95d)
 
@@ -250,6 +250,8 @@ Ronda 57. Desde r56_intensidad, ajustar el exceso sobre el percentil 98 por gama
 Ronda 58. Tres variantes sin mejora; se conserva r57_alto. Noventa y un descartes acumulados.
 
 Ronda 59. Desde r57_alto, el precio por unidad de peso para la cola alta (percentil 95, peso 1,5) dio 54,472957 por material en r59_material y **54,462163** por gama en r59_gama. Un descarte, noventa y dos acumulados.
+
+Ronda 60. Desde r59_gama, añadir el ajuste por material del precio por unidad de peso (cola alta, percentil 95, peso 1,5) obtuvo **54,458109** en r60_material. Dos descartes, noventa y cuatro acumulados.
 
 ### Próximas entradas
 
