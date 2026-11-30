@@ -2,7 +2,7 @@
 
 ## 30 de noviembre de 2026
 
-**Mejor RMSE oficial: 54,261655.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
+**Mejor RMSE oficial: 54,259900.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
 
 [Evaluador oficial](https://ic2526p1.streamlit.app/) · [Modelo de partida del repositorio](https://github.com/Liria18/practica-ic/tree/2e26e621f5b92763d5d396b0cd53bd11d2d1a95d)
 
@@ -372,6 +372,8 @@ Ronda 118. Desde r117_nota, el ajuste de cola baja al percentil 99 con flete rel
 Ronda 119. Desde r118_nota, la corrección por gama con flete relativo y valoración al percentil 99 de cola baja (peso adicional 45) alcanzó 54,261655 con r119_gama. Con las mismas variables por canal y peso 30, r119_canal logró 54,262674. Una variante empeoró. Descartes acumulados: 189.
 
 Ronda 120. Desde r119_gama se probaron tres agrupaciones de flete relativo y valoración. Ninguna superó la referencia. Descartes acumulados: 192.
+
+Ronda 121. Desde r119_gama, r121_reputacion combina flete unitario y reputación por gama para ajustar la cola baja al percentil 98 con peso 5. El RMSE oficial bajó a 54,259900. Las otras dos variantes empeoraron. Descartes acumulados: 194.
 
 ### Próximas entradas
 
