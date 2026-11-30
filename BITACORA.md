@@ -2,7 +2,7 @@
 
 ## 30 de noviembre de 2026
 
-**Mejor RMSE oficial: 55,292118.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
+**Mejor RMSE oficial: 55,288358.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
 
 [Evaluador oficial](https://ic2526p1.streamlit.app/) · [Modelo de partida del repositorio](https://github.com/Liria18/practica-ic/tree/2e26e621f5b92763d5d396b0cd53bd11d2d1a95d)
 
@@ -15,7 +15,8 @@
 | Ponderación lineal | Dar a cada producto un peso proporcional a su precio estimado al calcular la corrección. Regularización de 120 | 55,301852 |
 | Errores relativos acotados | Limitar los errores extremos dentro de cada gama antes de calcular la corrección por categoría | 55,295332 |
 | Compresión suave | Reducir gradualmente la influencia de errores extremos por gama | 55,292234 |
-| Recentrado por marca | Recuperar parte del error medio de cada marca tras la compresión | **55,292118** |
+| Recentrado por marca | Recuperar parte del error medio de cada marca tras la compresión | 55,292118 |
+| Umbral de precio extremo por gama | Clasificar como extremo el 3,18 % superior de los precios relativos de cada gama | **55,288358** |
 
 ### Otras pruebas oficiales en Presencial
 
@@ -72,11 +73,27 @@ Base de 55,292234. Streamlit confirmó los seis envíos de Alberto Conesa en Pre
 | `escala_combinada` | 55,293878 | +0,001644 |
 | `compresion_algebraica` | 55,292453 | +0,000219 |
 | `suave_intenso` | 55,293478 | +0,001244 |
-| `recentrado_marca` | **55,292118** | **−0,000116** |
+| `recentrado_marca` | 55,292118 |
+| Umbral de precio extremo por gama | Clasificar como extremo el 3,18 % superior de los precios relativos de cada gama | **55,288358** | **−0,000116** |
 
 Se conserva el recentrado por marca como referencia oficial. Aplica el suavizado simétrico anterior dentro de cada gama y recupera parte de la diferencia entre el error medio ponderado de la marca y el de la gama eliminados por ese suavizado. La fracción recuperada es n/(n+120), donde n es el número de productos de entrenamiento de la marca. La ganancia se observó en este conjunto de prueba.
 
 El generador [escalas.py](experimentos/escalas.py) toma cinco argumentos en orden: CSV de entrenamiento, CSV de test, predicciones de entrenamiento fuera de muestra (`validacion_test67.csv`), predicciones base antes de calibrar (`final_test67.csv`) y carpeta de salida. SHA-256 del CSV ganador: `e24d8d1194b9cad052c4aedbf36e0dc719aa5e4427a14e128c228bc43288a776`.
+
+### Ronda de modelos de precios extremos y del componente principal
+
+El 30 de noviembre se confirmaron cuatro envíos de Alberto Conesa exclusivamente en Presencial. Primero se modificó el componente del 30 % con la calibración de 55,292118 fija. El control reprodujo las predicciones originales antes de la calibración. Después se ensayaron dos cambios del componente del 70 % sobre el ganador de esa comparación.
+
+| Fichero (sufijo `_Alberto_Conesa.csv`) | Base | RMSE oficial | Decisión |
+|---|---:|---:|---|
+| `umbral_por_gama` | 55,292118 | **55,288358** | Conservar |
+| `cuatro_niveles` | 55,292118 | 55,315443 | Descartar |
+| `principal_tweedie` | 55,288358 | 55,532831 | Descartar |
+| `principal_hibrido` | 55,288358 | 55,353786 | Descartar |
+
+En el modelo ganador el precio relativo es el cociente entre el precio real y el estimado por una regresión robusta de log-precio. Se conserva la frecuencia global de extremos del control y se usa el percentil 96,82 de cada gama como umbral. El ensayo de cuatro niveles usa también los percentiles 10 y 75. Para el componente principal alternativo se promedian tres modelos CatBoost con pérdida Tweedie y potencia 1,5.
+
+Generadores: [niveles_precio.py](experimentos/niveles_precio.py) y [principal_tweedie.py](experimentos/principal_tweedie.py). Reciben los CSV de entrenamiento y test, la carpeta de predicciones anteriores y la carpeta de salida. CSV ganador en la copia local: `submissions/umbral_por_gama_Alberto_Conesa.csv`. SHA-256: `74857bc0063b121506d0b455746941fd20abae5ec60a06e2f43847af6bdd3a26`.
 
 ### Próximas entradas
 
