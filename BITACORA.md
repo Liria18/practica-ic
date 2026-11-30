@@ -525,6 +525,8 @@ Ronda 195. Tres agrupaciones del cambio entre r133_refuerzo y r139_kilo empeorar
 
 Ronda 196. Tres agrupaciones empeoraron. Descarte 320: r196_categoria añadió a r192_p98 el exceso de cambio de r117_nota a r129_flete por categoría, percentil 98, peso 0,6. Obtuvo 54,112367, un aumento de 0,003861. Descartes acumulados: 320.
 
+Ronda 197. Tres agrupaciones del cambio entre r129_flete y r143_mezcla empeoraron. Descartes acumulados: 323.
+
 ### Próximas entradas
 
 Registrar por fecha la versión de partida, el cambio probado, el nombre del CSV, el RMSE publicado en Presencial y la decisión de conservar o descartar la variante. Mantener la última mejor versión como referencia en la siguiente ronda.
