@@ -2,7 +2,7 @@
 
 ## 30 de noviembre de 2026
 
-**Mejor RMSE oficial: 54,321048.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
+**Mejor RMSE oficial: 54,320646.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
 
 [Evaluador oficial](https://ic2526p1.streamlit.app/) · [Modelo de partida del repositorio](https://github.com/Liria18/practica-ic/tree/2e26e621f5b92763d5d396b0cd53bd11d2d1a95d)
 
@@ -334,6 +334,8 @@ Ronda 99. Tres intentos sin mejora. Se conserva r93_fuerza con ciento setenta y 
 Ronda 100. Tres intentos sin mejora, ciento setenta y cinco descartes acumulados.
 
 Ronda 101. Desde r93_fuerza, estimar la cola alta con los percentiles de peso y valoración (umbral 98, peso 1,5) obtuvo 54,323441 por marca en r101_marca, 54,322108 por material en r101_material y **54,321048** por promoción en r101_promo. Ciento setenta y cinco descartes acumulados.
+
+Ronda 102. Desde r101_promo, sumar el ajuste por material de peso y valoración (cola alta, percentil 98, peso 1,5) obtuvo **54,320646** en r102_material. Dos descartes, ciento setenta y siete acumulados.
 
 ### Próximas entradas
 
