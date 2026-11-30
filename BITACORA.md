@@ -99,6 +99,20 @@ Generadores: [niveles_precio.py](experimentos/niveles_precio.py) y [principal_tw
 
 El 10 % con mayor precio estimado concentra el 35,47 % del error cuadrático de la referencia histórica. El primer experimento propuesto es un especialista con correcciones en euros para productos caros. [Informe, gráficos y alternativas](analisis/precios/README.md). Esta entrada no añade una entrega oficial. Se conserva 55,288358.
 
+### Tres ajustes del ganador (30 de noviembre de 2026)
+
+Tres envíos independientes publicados en Presencial como Alberto Conesa, sobre el mismo control de 55,288358.
+
+| Variante | RMSE oficial | Cambio frente al control |
+|---|---:|---:|
+| Especialista por categoría y peso | 55,285129 | −0,003229 |
+| Desacuerdo entre componentes | **55,238876** | **−0,049482** |
+| Efecto de la promoción por canal | 55,303964 | +0,015606 |
+
+La nueva referencia es la mezcla que reajusta por categoría las diferencias de LightGBM y del componente de extremos respecto a los splines. El especialista también mejora individualmente. Su combinación con el ganador queda pendiente de medición. El ajuste de promoción empeora.
+
+Generador reproducible [tres_ajustes.py](experimentos/tres_ajustes.py). Con la raíz del repositorio en PYTHONPATH, ejecutar desde ella `python experimentos/tres_ajustes.py .`. Requiere la entrega de control en submissions. Reconstruye sus predicciones y comprueba que coincidan antes de generar los CSV. CSV ganador local: `submissions/desacuerdo_componentes_Alberto_Conesa.csv`. SHA-256: 165941653faefba7f9a2ea8ed0155b2696cc892bfd9ea2dbae36d1ed702a6cc3.
+
 ### Próximas entradas
 
 Registrar por fecha la versión de partida, el cambio probado, el nombre del CSV, el RMSE publicado en Presencial y la decisión de conservar o descartar la variante. Mantener la última mejor versión como referencia en la siguiente ronda.
