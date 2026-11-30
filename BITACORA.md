@@ -163,6 +163,8 @@ Ronda 14. Frente a r12_promo, la calibración por probabilidad estimada de perte
 
 Ronda 15. Frente a r14_global, el detector con variables comerciales dio 54,939814 (r15_comercial). Corregir los extremos altos y bajos obtuvo **54,917513** (r15_doble). Un descarte, veintidós acumulados. Generador: experimentos/probabilidad_cola.py.
 
+Ronda 16. Tres intentos sin mejora, veinticinco acumulados. Se mantiene r15_doble.
+
 ### Próximas entradas
 
 Registrar por fecha la versión de partida, el cambio probado, el nombre del CSV, el RMSE publicado en Presencial y la decisión de conservar o descartar la variante. Mantener la última mejor versión como referencia en la siguiente ronda.
