@@ -2,7 +2,7 @@
 
 ## 30 de noviembre de 2026
 
-**Mejor RMSE oficial: 54,117901.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
+**Mejor RMSE oficial: 54,115914.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
 
 [Evaluador oficial](https://ic2526p1.streamlit.app/) · [Modelo de partida del repositorio](https://github.com/Liria18/practica-ic/tree/2e26e621f5b92763d5d396b0cd53bd11d2d1a95d)
 
@@ -508,6 +508,8 @@ Ronda 186. Tres agrupaciones comerciales no mejoraron r184_pais. Descartes acumu
 Ronda 187. Tres ajustes por marca, país y material no mejoraron la referencia. Descartes acumulados: 307.
 
 Ronda 188. Desde r184_pais, cambio r121_reputacion a r139_kilo, percentil 95 y peso 0,25. r188_categoria obtuvo 54,117901, r188_canal 54,118193 y r188_gama 54,117981. Descartes acumulados: 307.
+
+Ronda 189. Desde r188_categoria, mismo intervalo r121_reputacion a r139_kilo, percentil 95 y peso 0,65. r189_categoria obtuvo 54,115914, r189_gama 54,116005 y r189_canal 54,116593. Descartes acumulados: 307.
 
 ### Próximas entradas
 
