@@ -323,6 +323,8 @@ Ronda 94. Tres intentos sin mejora. Se conserva r93_fuerza con ciento cincuenta 
 
 Ronda 95. Tres intentos sin mejora, ciento sesenta descartes acumulados. Descarte 160: desde r93_fuerza, añadir percentiles por marca de reputación y margen neto para precios altos (umbral 96, peso 1,5) obtuvo 54,339607, un deterioro de 0,013285.
 
+Ronda 96. Tres intentos sin mejora. Se conserva r93_fuerza con ciento sesenta y tres descartes acumulados.
+
 ### Próximas entradas
 
 Registrar por fecha la versión de partida, el cambio probado, el nombre del CSV, el RMSE publicado en Presencial y la decisión de conservar o descartar la variante. Mantener la última mejor versión como referencia en la siguiente ronda.
