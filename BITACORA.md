@@ -459,6 +459,8 @@ Ronda 162. Desde r161_mezcla, percentil 99,9 de cola baja, peso 45 por canal y p
 
 Ronda 163. Desde r162_cola por canal y promoción con diferencia_cola. r163_refuerzo y r163_amplio con margen_neto obtuvieron 54,134351 (percentil 99,9, peso adicional 90) y 54,133518 (percentil 99,8, peso 50). r163_margen con margen al percentil 99,9 y peso 50 obtuvo 54,134114. Descartes acumulados: 256.
 
+Ronda 164. Tres combinaciones del componente de cola con variables comerciales desde r163_amplio. Ninguna superó la referencia. Descartes acumulados: 259.
+
 ### Próximas entradas
 
 Registrar por fecha la versión de partida, el cambio probado, el nombre del CSV, el RMSE publicado en Presencial y la decisión de conservar o descartar la variante. Mantener la última mejor versión como referencia en la siguiente ronda.
