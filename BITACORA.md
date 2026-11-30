@@ -2,7 +2,7 @@
 
 ## 30 de noviembre de 2026
 
-**Mejor RMSE oficial: 54,122541.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
+**Mejor RMSE oficial: 54,121578.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
 
 [Evaluador oficial](https://ic2526p1.streamlit.app/) · [Modelo de partida del repositorio](https://github.com/Liria18/practica-ic/tree/2e26e621f5b92763d5d396b0cd53bd11d2d1a95d)
 
@@ -492,6 +492,8 @@ Ronda 178. Desde r176_canal, r178_p97 reforzó el exceso del cambio relativo de 
 Ronda 179. Desde r178_p97, se reforzó con peso 0,55 el exceso del cambio relativo al percentil 97 por canal hasta r163_amplio. Con origen r139_kilo, r179_largo obtuvo 54,124283. Con origen r148_extremo, r179_medio obtuvo 54,123848. Una variante empeoró. Descartes acumulados: 292.
 
 Ronda 180. Desde r179_medio, con cambios de r148_extremo a r163_amplio y peso adicional 1 al percentil 97, r180_canal obtuvo 54,122688 por canal y r180_pais obtuvo 54,122541 por país. Una variante empeoró. Descartes acumulados: 293.
+
+Ronda 181. Desde r180_pais, con cambios de r148_extremo a r163_amplio y peso adicional 0,8 por país, r181_p97 al percentil 97 obtuvo 54,121781 y r181_p98 al 98 obtuvo 54,121578. Una variante empeoró. Descartes acumulados: 294.
 
 ### Próximas entradas
 
