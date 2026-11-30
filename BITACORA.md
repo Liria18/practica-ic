@@ -2,7 +2,7 @@
 
 ## 30 de noviembre de 2026
 
-**Mejor RMSE oficial: 54,377286.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
+**Mejor RMSE oficial: 54,373131.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
 
 [Evaluador oficial](https://ic2526p1.streamlit.app/) · [Modelo de partida del repositorio](https://github.com/Liria18/practica-ic/tree/2e26e621f5b92763d5d396b0cd53bd11d2d1a95d)
 
@@ -288,6 +288,8 @@ Ronda 76. Tres intentos sin mejora. Se conserva r74_neto con ciento veintiséis 
 Ronda 77. Desde r74_neto, ajustar la cola baja con los percentiles de coste de envío y margen en euros dentro de cada temporada (umbral 90, peso 1,5) logró **54,381775** en r77_margen. Dos descartes, ciento veintiocho acumulados.
 
 Ronda 78. Desde r77_margen, reforzar la corrección de cola baja por los percentiles estacionales de coste de envío y margen en euros (umbral 90, peso adicional 3) obtuvo **54,377286** en r78_intensidad. Dos descartes, ciento treinta acumulados.
+
+Ronda 79. Desde r78_intensidad, ajustar los precios bajos más extremos por envío y margen en euros relativos a la temporada (percentil 96 sobre el precio relativo invertido, peso 2) obtuvo **54,373131** en r79_umbral. Dos descartes, ciento treinta y dos acumulados.
 
 ### Próximas entradas
 
