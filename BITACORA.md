@@ -2,7 +2,7 @@
 
 ## 30 de noviembre de 2026
 
-**Mejor RMSE oficial: 55,295332.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
+**Mejor RMSE oficial: 55,292234.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
 
 [Evaluador oficial](https://ic2526p1.streamlit.app/) · [Modelo de partida del repositorio](https://github.com/Liria18/practica-ic/tree/2e26e621f5b92763d5d396b0cd53bd11d2d1a95d)
 
@@ -37,11 +37,27 @@ Cada bloque identifica la base utilizada. Los resultados se comparan sobre los m
 | Ponderación lineal | Limitar el peso de los productos por encima del percentil 95 | 55,304182 |
 | Ponderación lineal | Regularización adaptada a la varianza del grupo | 55,305499 |
 
-### Cómo identificar la versión elegida
+### Cómo identificar la versión de 55,295332
 
 Para la corrección se usaron precios estimados fuera de muestra en entrenamiento. Se calculó el error relativo como precio real dividido por precio estimado menos uno. Dentro de cada gama se acotó ese error a los percentiles 1,5 y 98,5 y se restauró su media ponderada. La corrección final se obtuvo por gama y categoría usando pesos proporcionales al precio estimado. La mejora frente a la ponderación lineal anterior fue de 0,006520 puntos en el test oficial.
 
 Fichero de predicciones en la copia de trabajo: `submissions/residuos_acotados_Alberto_Conesa.csv`. Los CSV generados se guardan localmente según la convención del repositorio. SHA-256 del fichero enviado: `cb694217d2dd5962f68b52a70ddabb446ab35fc691c2cebaad5a2202471ae6bd`.
+
+### Ronda de calibración y suavizado del 30 de noviembre
+
+Referencia inicial de 55,295332. Los cinco ficheros contienen las predicciones de los mismos 2.000 productos y se publicaron como Alberto Conesa en Presencial.
+
+| Fichero | Cambio | RMSE oficial | Decisión |
+|---|---|---:|---|
+| `errores_propios_Alberto_Conesa.csv` | Corrección porcentual estimada a partir de errores fuera de muestra de la propia mezcla, en cinco pliegues con semilla 42 | 55,297661 | Descartar |
+| `correccion_euros_Alberto_Conesa.csv` | Aplicar una cantidad fija en euros por grupo con los errores de calibración originales | 55,329007 | Descartar |
+| `euros_y_errores_propios_Alberto_Conesa.csv` | Combinar las dos modificaciones anteriores | 55,331162 | Descartar |
+| `recorte_cinco_Alberto_Conesa.csv` | Acotar los errores de cada gama a los percentiles 5 y 95 | 55,297360 | Descartar |
+| `compresion_suave_Alberto_Conesa.csv` | Comprimir los extremos de forma gradual y conservar la media ponderada de cada gama | **55,292234** | **Conservar** |
+
+La variante elegida mantiene las predicciones base, la ponderación por precio y la regularización de 120. Dentro de cada gama toma la mediana del error relativo como centro y calcula una escala de 2,5 veces la desviación absoluta mediana dividida por 0,67449. Aplica la transformación `centro + escala × tanh((error − centro) / escala)`, restaura la media ponderada del grupo y estima la corrección porcentual por gama y categoría. Mejoró 0,003098 puntos frente a la referencia.
+
+CSV de referencia en la copia de trabajo: `submissions/compresion_suave_Alberto_Conesa.csv`. SHA-256: `3190f9698d03ef8fd0c11ce993eb60eb0a987ff7cdaeacfc5ed862f2574f38e4`.
 
 ### Próximas entradas
 
