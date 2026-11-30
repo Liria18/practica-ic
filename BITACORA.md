@@ -413,6 +413,8 @@ Ronda 139. Desde r138_kilo, con precio por peso y margen en la cola baja al perc
 
 Ronda 140. Desde r139_kilo se probaron tres agrupaciones de precio por peso y margen. Ninguna superó la referencia. Descartes acumulados: 219.
 
+Ronda 141. Desde r139_kilo, tres correcciones con la predicción relativa del árbol empeoraron. Descarte 220: r141_estacional agrupó por temporada la predicción relativa y la valoración, cola baja al percentil 99 con peso 10. Alcanzó 54,196031, un aumento de 0,003527 respecto de la referencia. Descartes acumulados: 222.
+
 ### Próximas entradas
 
 Registrar por fecha la versión de partida, el cambio probado, el nombre del CSV, el RMSE publicado en Presencial y la decisión de conservar o descartar la variante. Mantener la última mejor versión como referencia en la siguiente ronda.
