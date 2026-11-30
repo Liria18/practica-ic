@@ -485,6 +485,8 @@ Ronda 175. Desde r173_p85 se probaron tres pares de versiones para medir el camb
 
 Ronda 176. Desde r173_p85, r176_canal aplicó el percentil 85 de la magnitud del cambio relativo de r139_kilo a r163_amplio dentro de cada canal. Reforzó el exceso con peso adicional 0,25 y obtuvo 54,124778. Dos variantes empeoraron. Descartes acumulados: 286.
 
+Ronda 177. Desde r176_canal se probaron tres agrupaciones para reforzar el exceso sobre el percentil 90. Ninguna superó la referencia. Descartes acumulados: 289.
+
 ### Próximas entradas
 
 Registrar por fecha la versión de partida, el cambio probado, el nombre del CSV, el RMSE publicado en Presencial y la decisión de conservar o descartar la variante. Mantener la última mejor versión como referencia en la siguiente ronda.
