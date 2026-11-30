@@ -471,6 +471,8 @@ Ronda 168. Desde r163_amplio se probaron tres cruces de promoción con caracter�
 
 Ronda 169. Desde r163_amplio se probaron tres cruces del canal de venta con la predicción relativa del árbol y el margen. Ninguno superó la referencia. Descartes acumulados: 274.
 
+Ronda 170. Se atenuaron los mayores cambios relativos de r163_amplio respecto de dos antecesores. Ninguna de tres variantes superó la referencia. Descartes acumulados: 277.
+
 ### Próximas entradas
 
 Registrar por fecha la versión de partida, el cambio probado, el nombre del CSV, el RMSE publicado en Presencial y la decisión de conservar o descartar la variante. Mantener la última mejor versión como referencia en la siguiente ronda.
