@@ -2,7 +2,7 @@
 
 ## 30 de noviembre de 2026
 
-**Mejor RMSE oficial: 54,252917.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
+**Mejor RMSE oficial: 54,252011.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
 
 [Evaluador oficial](https://ic2526p1.streamlit.app/) · [Modelo de partida del repositorio](https://github.com/Liria18/practica-ic/tree/2e26e621f5b92763d5d396b0cd53bd11d2d1a95d)
 
@@ -378,6 +378,8 @@ Ronda 121. Desde r119_gama, r121_reputacion combina flete unitario y reputación
 Ronda 122. Desde r121_reputacion, con flete unitario y reputación en la cola baja, r122_peso por gama al percentil 98 (peso 10) obtuvo 54,258156, r122_extremo por gama al percentil 99 (peso 10) alcanzó 54,257344 y r122_categoria por categoría al percentil 98 (peso 5) logró 54,258518. Las tres mejoraron. Descartes acumulados: 194.
 
 Ronda 123. Desde r122_extremo con flete unitario y reputación en la cola baja: r123_intenso por gama al percentil 99 (peso adicional 30) logró 54,252917, r123_cruce por categoría al percentil 98 (peso 12) obtuvo 54,256309 y r123_pais por país al percentil 99 (peso 10) obtuvo 54,255267. Descartes acumulados: 194.
+
+Ronda 124. Desde r123_intenso, todas las variantes usaron el percentil 99 en la cola baja y la reputación. Con flete unitario, r124_gama por gama (peso adicional 20) obtuvo 54,252666 y r124_pais por país (peso 18) obtuvo 54,252483. Con peso del producto en kg, r124_peso por gama (peso del ajuste 18) llegó a 54,252011. Descartes acumulados: 194.
 
 ### Próximas entradas
 
