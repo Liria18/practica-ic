@@ -2,7 +2,7 @@
 
 ## 30 de noviembre de 2026
 
-**Mejor RMSE oficial: 54,173221.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
+**Mejor RMSE oficial: 54,166533.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
 
 [Evaluador oficial](https://ic2526p1.streamlit.app/) · [Modelo de partida del repositorio](https://github.com/Liria18/practica-ic/tree/2e26e621f5b92763d5d396b0cd53bd11d2d1a95d)
 
@@ -434,6 +434,8 @@ Ronda 149. Desde r148_extremo por canal y promoción, cola baja al percentil 99,
 Ronda 150. Desde r149_refuerzo por canal y promoción, con precio por peso y percentil 99,5 de cola baja, r150_refuerzo con reputación (peso adicional 70) obtuvo 54,175875 y r150_nota con valoración (peso 40) obtuvo 54,178023. Una variante empeoró. Descartes acumulados: 239.
 
 Ronda 151. Desde r150_refuerzo, r151_q997 mantuvo precio por peso y reputación por canal y promoción y llevó el percentil de la cola baja a 99,7 con peso adicional 35. Alcanzó 54,173221. Descarte 240: r151_nota, precio por peso y valoración por canal y promoción al percentil 99,5 con peso 20, obtuvo 54,177391, empeorando 0,001516 sobre la referencia. Dos descartes en la ronda, 241 acumulados.
+
+Ronda 152. Desde r151_q997 por canal y promoción, precio por peso y reputación, con peso adicional 45: r152_refuerzo al percentil 99,7 obtuvo 54,172888 y r152_extremo al 99,8 alcanzó 54,166533. Una variante empeoró. Descartes acumulados: 242.
 
 ### Próximas entradas
 
