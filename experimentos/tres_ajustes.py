@@ -42,7 +42,7 @@ def calibration(train, valid):
     return 1 + (group.wr/(group.w+120)).reindex(pd.MultiIndex.from_frame(valid[keys])).fillna(0).to_numpy()
 
 
-def components(train, valid):
+def components(train, valid, severity=None):
     # Segunda mitad: precio contrafactual con descuento cero y promoción desactivada.
     v = pd.concat([valid, valid.assign(discount=0., is_promo=0)], ignore_index=True)
     def features(d):
@@ -66,6 +66,10 @@ def components(train, valid):
     factor = calibration(train, valid)
     n = len(valid)
     base = (.595*spline + .105*tree + .3*tail) * np.tile(factor, 2)
+    if severity is not None:
+        delta = severity(train, valid, ratio, flag, core.predict(x), core.predict(z)[:n])
+        tail_delta = factor * np.exp(core.predict(z)[:n]) * probabilities[:n, 1] * delta
+        return tail_delta
     return np.column_stack([base[:n], base[n:], factor*(tree[:n]-spline[:n]), factor*(tail[:n]-spline[:n])])
 
 

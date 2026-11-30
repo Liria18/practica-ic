@@ -113,6 +113,20 @@ La nueva referencia es la mezcla que reajusta por categoría las diferencias de 
 
 Generador reproducible [tres_ajustes.py](experimentos/tres_ajustes.py). Con la raíz del repositorio en PYTHONPATH, ejecutar desde ella `python experimentos/tres_ajustes.py .`. Requiere la entrega de control en submissions. Reconstruye sus predicciones y comprueba que coincidan antes de generar los CSV. CSV ganador local: `submissions/desacuerdo_componentes_Alberto_Conesa.csv`. SHA-256: 165941653faefba7f9a2ea8ed0155b2696cc892bfd9ea2dbae36d1ed702a6cc3.
 
+### Especialista, pesos y severidad desde 55,238876
+
+Tres pruebas individuales de Alberto Conesa en Presencial. Un cambio negativo indica mejora.
+
+| Variante | RMSE oficial | Cambio |
+|---|---:|---:|
+| Ganador anterior más especialista | 55,237484 | −0,001392 |
+| Pesos de la mezcla según el precio previsto | 55,240083 | +0,001207 |
+| Severidad de los extremos por gama y nivel de precio típico | **55,235791** | **−0,003085** |
+
+Se conserva severidad_por_precio como nueva base. El ajuste divide cada gama por su mediana de precio típico y regulariza el cambio del multiplicador extremo con 35 observaciones equivalentes. Se mantienen la probabilidad de extremo y los coeficientes que ponderan los componentes. La distancia al objetivo de 54 es 1,235791.
+
+[Generador de predicciones](experimentos/desacuerdo_precio.py). Desde la raíz del repositorio y con ella en PYTHONPATH, ejecutar `python experimentos/desacuerdo_precio.py .` tras generar los CSV de la ronda anterior. Archivo ganador: `submissions/severidad_por_precio_Alberto_Conesa.csv`. SHA-256 del envío: d2fb0e3ce73a13cc4caefa578ea7d049365a80a6f1a90830e1b78dd94780fabc.
+
 ### Próximas entradas
 
 Registrar por fecha la versión de partida, el cambio probado, el nombre del CSV, el RMSE publicado en Presencial y la decisión de conservar o descartar la variante. Mantener la última mejor versión como referencia en la siguiente ronda.
