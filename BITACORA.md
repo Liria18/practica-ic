@@ -329,6 +329,8 @@ Ronda 97. Tres intentos sin mejora. Se conserva r93_fuerza con ciento sesenta y 
 
 Ronda 98. Tres intentos sin mejora; ciento sesenta y nueve descartes acumulados.
 
+Ronda 99. Tres intentos sin mejora. Se conserva r93_fuerza con ciento setenta y dos descartes acumulados.
+
 ### Próximas entradas
 
 Registrar por fecha la versión de partida, el cambio probado, el nombre del CSV, el RMSE publicado en Presencial y la decisión de conservar o descartar la variante. Mantener la última mejor versión como referencia en la siguiente ronda.
