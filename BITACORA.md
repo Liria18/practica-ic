@@ -371,6 +371,8 @@ Ronda 118. Desde r117_nota, el ajuste de cola baja al percentil 99 con flete rel
 
 Ronda 119. Desde r118_nota, la corrección por gama con flete relativo y valoración al percentil 99 de cola baja (peso adicional 45) alcanzó 54,261655 con r119_gama. Con las mismas variables por canal y peso 30, r119_canal logró 54,262674. Una variante empeoró. Descartes acumulados: 189.
 
+Ronda 120. Desde r119_gama se probaron tres agrupaciones de flete relativo y valoración. Ninguna superó la referencia. Descartes acumulados: 192.
+
 ### Próximas entradas
 
 Registrar por fecha la versión de partida, el cambio probado, el nombre del CSV, el RMSE publicado en Presencial y la decisión de conservar o descartar la variante. Mantener la última mejor versión como referencia en la siguiente ronda.
