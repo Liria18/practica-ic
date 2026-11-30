@@ -481,6 +481,8 @@ Ronda 173. Desde r172_refuerzo se añadió el exceso del cambio relativo de r139
 
 Ronda 174. Desde r173_p85 se evaluó el refuerzo por sentido del cambio relativo de r139_kilo a r163_amplio, percentil 80 y peso adicional 0,55. Descarte 280: r174_baja reforzó solo los descensos por encima del umbral en magnitud. Obtuvo 54,125678, aumentando el RMSE en 0,000727. Tres descartes en la ronda, 281 acumulados.
 
+Ronda 175. Desde r173_p85 se probaron tres pares de versiones para medir el cambio relativo. Ninguno superó la referencia. Descartes acumulados: 284.
+
 ### Próximas entradas
 
 Registrar por fecha la versión de partida, el cambio probado, el nombre del CSV, el RMSE publicado en Presencial y la decisión de conservar o descartar la variante. Mantener la última mejor versión como referencia en la siguiente ronda.
