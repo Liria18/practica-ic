@@ -411,6 +411,8 @@ Ronda 138. Desde r137_relativo, cola baja al percentil 99 por gama. r138_flete a
 
 Ronda 139. Desde r138_kilo, con precio por peso y margen en la cola baja al percentil 99, r139_kilo por gama con peso adicional 30 obtuvo 54,192504 y r139_categoria por categoría con peso 12 obtuvo 54,192528. Una variante empeoró. Descartes acumulados: 216.
 
+Ronda 140. Desde r139_kilo se probaron tres agrupaciones de precio por peso y margen. Ninguna superó la referencia. Descartes acumulados: 219.
+
 ### Próximas entradas
 
 Registrar por fecha la versión de partida, el cambio probado, el nombre del CSV, el RMSE publicado en Presencial y la decisión de conservar o descartar la variante. Mantener la última mejor versión como referencia en la siguiente ronda.
