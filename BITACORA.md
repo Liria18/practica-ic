@@ -2,7 +2,7 @@
 
 ## 30 de noviembre de 2026
 
-**Mejor RMSE oficial: 54,635941.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
+**Mejor RMSE oficial: 54,618735.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
 
 [Evaluador oficial](https://ic2526p1.streamlit.app/) · [Modelo de partida del repositorio](https://github.com/Liria18/practica-ic/tree/2e26e621f5b92763d5d396b0cd53bd11d2d1a95d)
 
@@ -196,6 +196,8 @@ Ronda 30. Desde r29_importe, reforzar reseñas y margen en euros (peso adicional
 Ronda 31. Base r30_importe. Reseñas y margen en euros con peso adicional 8 (percentil 85) logró **54,639971** en r31_intensidad; con percentil 96 y peso 4, 54,652648 en r31_umbral; reputación y margen en euros (percentil 85, peso 3), 54,661421 en r31_reputacion. Cuarenta y cinco descartes acumulados.
 
 Ronda 32. Reseñas y precio por unidad de peso (percentil 90 de cola baja, peso 3) lograron **54,635941** en r32_relativo desde r31_intensidad. Dos descartes, cuarenta y siete acumulados.
+
+Ronda 33. La cola alta por reseñas y coste de envío unitario (percentil 90, peso 2) obtuvo **54,618735** en r33_envio desde r32_relativo. Dos descartes, cuarenta y nueve acumulados.
 
 ### Próximas entradas
 
