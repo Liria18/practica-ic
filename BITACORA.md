@@ -2,7 +2,7 @@
 
 ## 30 de noviembre de 2026
 
-**Mejor RMSE oficial: 54,192504.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
+**Mejor RMSE oficial: 54,192304.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
 
 [Evaluador oficial](https://ic2526p1.streamlit.app/) · [Modelo de partida del repositorio](https://github.com/Liria18/practica-ic/tree/2e26e621f5b92763d5d396b0cd53bd11d2d1a95d)
 
@@ -416,6 +416,8 @@ Ronda 140. Desde r139_kilo se probaron tres agrupaciones de precio por peso y ma
 Ronda 141. Desde r139_kilo, tres correcciones con la predicción relativa del árbol empeoraron. Descarte 220: r141_estacional agrupó por temporada la predicción relativa y la valoración, cola baja al percentil 99 con peso 10. Alcanzó 54,196031, un aumento de 0,003527 respecto de la referencia. Descartes acumulados: 222.
 
 Ronda 142. Se evaluaron tres correcciones por gama al percentil 98,5 desde r139_kilo. Ninguna superó la referencia. Descartes acumulados: 225.
+
+Ronda 143. r143_mezcla promedió a partes iguales las predicciones de r139_kilo y r139_categoria alineadas por id. Obtuvo 54,192304 frente a 54,192504 de r139_kilo. Dos correcciones alternativas empeoraron. Descartes acumulados: 227.
 
 ### Próximas entradas
 
