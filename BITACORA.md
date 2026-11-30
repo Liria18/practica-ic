@@ -271,6 +271,8 @@ Ronda 68. Desde r67_margen, tres ajustes del precio por unidad de peso y margen 
 
 Ronda 69. Tres intentos sin mejora. Se conserva r68_fuerza con ciento doce descartes acumulados.
 
+Ronda 70. Tres intentos sin mejora. Se conserva r68_fuerza con ciento quince descartes acumulados.
+
 ### Próximas entradas
 
 Registrar por fecha la versión de partida, el cambio probado, el nombre del CSV, el RMSE publicado en Presencial y la decisión de conservar o descartar la variante. Mantener la última mejor versión como referencia en la siguiente ronda.
