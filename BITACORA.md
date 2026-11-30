@@ -2,7 +2,7 @@
 
 ## 30 de noviembre de 2026
 
-**Mejor RMSE oficial: 55,141412.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
+**Mejor RMSE oficial: 55,086600.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
 
 [Evaluador oficial](https://ic2526p1.streamlit.app/) · [Modelo de partida del repositorio](https://github.com/Liria18/practica-ic/tree/2e26e621f5b92763d5d396b0cd53bd11d2d1a95d)
 
@@ -146,6 +146,8 @@ Ronda 5. Calibrar los residuos por material y gama con intensidad 0,7 redujo el 
 Ronda 6. Tres intentos sin mejora, diez acumulados. Décimo descarte: sumar al ganador anterior el 60 % de la corrección por material y categoría produjo 55,239828, un empeoramiento de 0,066369 frente a 55,173459. Se conserva r05_material.
 
 Ronda 7. Desde r05_material, las curvas de reseñas y valoración por gama (r07_reputacion, peso 0,8) alcanzaron 55,163393. Las curvas de margen y descuento por canal (r07_margen, peso 0,8) lograron **55,141412**. Un descarte, once acumulados. [Generador](experimentos/curvas_condicionales.py).
+
+Ronda 8. Desde r07_margen, añadir el ajuste de reputación (peso 0,8) obtuvo 55,132018 en r08_reputacion. Reforzar margen y descuento por canal (peso adicional 1,6) logró **55,086600** en r08_intensidad. Un descarte, doce acumulados.
 
 ### Próximas entradas
 
