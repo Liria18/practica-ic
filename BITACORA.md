@@ -337,6 +337,8 @@ Ronda 101. Desde r93_fuerza, estimar la cola alta con los percentiles de peso y 
 
 Ronda 102. Desde r101_promo, sumar el ajuste por material de peso y valoración (cola alta, percentil 98, peso 1,5) obtuvo **54,320646** en r102_material. Dos descartes, ciento setenta y siete acumulados.
 
+Ronda 103. Tres intentos sin mejora. Descarte 180: desde r102_material, añadir la corrección de peso y valoración por canal para precios altos (percentil 98, peso 1,5) obtuvo 54,322617, un deterioro de 0,001971. Ciento ochenta descartes acumulados.
+
 ### Próximas entradas
 
 Registrar por fecha la versión de partida, el cambio probado, el nombre del CSV, el RMSE publicado en Presencial y la decisión de conservar o descartar la variante. Mantener la última mejor versión como referencia en la siguiente ronda.
