@@ -421,6 +421,8 @@ Ronda 143. r143_mezcla promedió a partes iguales las predicciones de r139_kilo 
 
 Ronda 144. Tres ajustes con valoración sobre r143_mezcla. Ninguno superó la referencia. Descartes acumulados: 230.
 
+Ronda 145. Desde r143_mezcla, tres agrupaciones de descuento en euros y margen. Ninguna superó la referencia. Descartes acumulados: 233.
+
 ### Próximas entradas
 
 Registrar por fecha la versión de partida, el cambio probado, el nombre del CSV, el RMSE publicado en Presencial y la decisión de conservar o descartar la variante. Mantener la última mejor versión como referencia en la siguiente ronda.
