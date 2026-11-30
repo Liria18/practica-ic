@@ -2,7 +2,7 @@
 
 ## 30 de noviembre de 2026
 
-**Mejor RMSE oficial: 54,947036.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
+**Mejor RMSE oficial: 54,943462.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
 
 [Evaluador oficial](https://ic2526p1.streamlit.app/) · [Modelo de partida del repositorio](https://github.com/Liria18/practica-ic/tree/2e26e621f5b92763d5d396b0cd53bd11d2d1a95d)
 
@@ -158,6 +158,8 @@ Ronda 11. Desde r10_descuento, descuento por indicador de promoción (peso 1,5) 
 Ronda 12. Desde r11_promocion, reforzar descuento por promoción (peso adicional 3,5) logró **54,947036** en r12_promo. Margen y descuento por promoción (peso 2) dio 54,964474 en r12_margen. Un descarte, diecisiete acumulados.
 
 Ronda 13. Tres descartes, veinte acumulados. Vigésimo descarte: las curvas de margen y descuento por material con peso 1,5 dieron 54,965907 frente a 54,947036.
+
+Ronda 14. Frente a r12_promo, la calibración por probabilidad estimada de pertenecer al test logró **54,943462** (r14_global); incluyendo canal dio 54,944617 (r14_canal). Un descarte, veintiuno acumulados. Generador: experimentos/afinidad.py.
 
 ### Próximas entradas
 
