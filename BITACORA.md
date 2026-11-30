@@ -2,7 +2,7 @@
 
 ## 30 de noviembre de 2026
 
-**Mejor RMSE oficial: 54,330436.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
+**Mejor RMSE oficial: 54,326322.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
 
 [Evaluador oficial](https://ic2526p1.streamlit.app/) · [Modelo de partida del repositorio](https://github.com/Liria18/practica-ic/tree/2e26e621f5b92763d5d396b0cd53bd11d2d1a95d)
 
@@ -316,6 +316,8 @@ Ronda 90. Desde r89_bajo, reforzar la corrección por valoración y coste estima
 Ronda 91. Desde r90_fuerza, corregir la cola baja con percentiles de envío y descuento dentro del canal (umbral 95, peso 2) obtuvo **54,334643** en r91_canal. Dos descartes, ciento cincuenta acumulados.
 
 Ronda 92. Desde r91_canal, reforzar el ajuste de precios bajos por percentiles de envío y descuento en el canal (umbral 95, peso adicional 4) logró **54,330436** en r92_fuerza. Dos descartes, ciento cincuenta y dos acumulados.
+
+Ronda 93. Desde r92_fuerza, reforzar los percentiles de envío y descuento por canal (cola baja, umbral 95, peso adicional 7) obtuvo **54,326322** en r93_fuerza. Dos descartes, ciento cincuenta y cuatro acumulados.
 
 ### Próximas entradas
 
