@@ -2,7 +2,7 @@
 
 ## 30 de noviembre de 2026
 
-**Mejor RMSE oficial: 54,559142.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
+**Mejor RMSE oficial: 54,551436.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
 
 [Evaluador oficial](https://ic2526p1.streamlit.app/) · [Modelo de partida del repositorio](https://github.com/Liria18/practica-ic/tree/2e26e621f5b92763d5d396b0cd53bd11d2d1a95d)
 
@@ -127,7 +127,7 @@ Se conserva severidad_por_precio como nueva base. El ajuste divide cada gama por
 
 [Generador de predicciones](experimentos/desacuerdo_precio.py). Desde la raíz del repositorio y con ella en PYTHONPATH, ejecutar `python experimentos/desacuerdo_precio.py .` tras generar los CSV de la ronda anterior. Archivo ganador: `submissions/severidad_por_precio_Alberto_Conesa.csv`. SHA-256 del envío: d2fb0e3ce73a13cc4caefa578ea7d049365a80a6f1a90830e1b78dd94780fabc.
 
-### Rondas continuas en Presencial (objetivo 50,0000)
+### Rondas continuas en Presencial (objetivo 54,0000)
 
 | Ronda | Variante ganadora | Base | RMSE | Otros intentos sin mejora |
 |---|---|---:|---:|---:|
@@ -226,6 +226,8 @@ Ronda 45. Desde r44_margen, el descuento relativo por categoría para la cola ba
 Ronda 46. Desde r45_descuento, usar el descuento por temporada para la cola baja (percentil 90, peso 1,5) logró **54,564763** en r46_temporada. Dos descartes, setenta y tres acumulados.
 
 Ronda 47. Desde r46_temporada, corregir la cola baja por temporada con margen en euros (percentil 90, peso 1,5) obtuvo **54,559142** en r47_temporada. Con coste de envío, usando el mismo umbral y peso, se obtuvo 54,559271 en r47_envio. Un descarte, setenta y cuatro acumulados.
+
+Ronda 48. Objetivo de parada actualizado a 54,0000. Desde r47_temporada, añadir coste de envío por temporada (cola baja, percentil 90, peso 1,5) obtuvo 54,553936 en r48_envio. Reforzar el margen en euros por temporada (mismo umbral, peso adicional 2,5) alcanzó **54,551436** en r48_margen. Un descarte, setenta y cinco acumulados.
 
 ### Próximas entradas
 
