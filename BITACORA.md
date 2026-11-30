@@ -2,7 +2,7 @@
 
 ## 30 de noviembre de 2026
 
-**Mejor RMSE oficial: 54,301910.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
+**Mejor RMSE oficial: 54,295044.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
 
 [Evaluador oficial](https://ic2526p1.streamlit.app/) · [Modelo de partida del repositorio](https://github.com/Liria18/practica-ic/tree/2e26e621f5b92763d5d396b0cd53bd11d2d1a95d)
 
@@ -350,6 +350,8 @@ Ronda 107. Desde r106_fuerza, envío relativo y descuento en euros en la cola ba
 Ronda 108. Desde r107_extremo, reforzar la cola baja por gama según envío relativo y descuento en euros (percentil 99, peso adicional 12) logró **54,309207** en r108_fuerza. Al sumar ajustes con peso 5 se obtuvo 54,312152 por canal en r108_canal y 54,312814 por material en r108_material. Ciento ochenta descartes acumulados.
 
 Ronda 109. Desde r108_fuerza, reforzar la cola baja de envío relativo y descuento en euros por gama (percentil 99, peso adicional 25) obtuvo **54,301910** en r109_fuerza. Con peso 10, el ajuste por canal dio 54,306805 en r109_canal y por material 54,308138 en r109_material. Ciento ochenta descartes acumulados.
+
+Ronda 110. Desde r109_fuerza, reforzar por gama la corrección de envío relativo y descuento en euros (cola baja, percentil 99, peso adicional 40) alcanzó **54,295044** en r110_fuerza. Por canal con peso 15 se obtuvo 54,299266 en r110_canal; por gama con percentil 99,5 y peso 20, 54,301730 en r110_extremo. Ciento ochenta descartes acumulados.
 
 ### Próximas entradas
 
