@@ -40,8 +40,8 @@ def run(root, parent, method, strength, name):
         group, target = np.digitize(delta_train, cut), np.digitize(np.abs(pred[:, 2])/pred[:, 0], cut)
     else:
         cols = method.split('+')
-        group = train[cols].astype(str).agg('|'.join, axis=1)
-        target = test[cols].astype(str).agg('|'.join, axis=1)
+        group = train[cols].fillna('Missing').astype(str).agg('|'.join, axis=1)
+        target = test[cols].fillna('Missing').astype(str).agg('|'.join, axis=1)
     # Calibración de media en euros con contracción a cero.
     residual = train.price - folds[:, 0]
     sums = residual.groupby(group).agg(['sum','count'])

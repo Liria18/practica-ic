@@ -2,7 +2,7 @@
 
 ## 30 de noviembre de 2026
 
-**Mejor RMSE oficial: 55,182222.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
+**Mejor RMSE oficial: 55,173459.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
 
 [Evaluador oficial](https://ic2526p1.streamlit.app/) · [Modelo de partida del repositorio](https://github.com/Liria18/practica-ic/tree/2e26e621f5b92763d5d396b0cd53bd11d2d1a95d)
 
@@ -140,6 +140,8 @@ Generador: [rondas.py](experimentos/rondas.py). Parámetros de la ronda 1: sever
 Ronda 3. La corrección en euros por decil de precio estimado consiguió **55,191327** frente a 55,193657. Hubo dos intentos adicionales sin mejora (cuatro acumulados). Generador: [calibracion_rondas.py](experimentos/calibracion_rondas.py), con parámetros r02_pesos, sesgo_precio, 1 y r03_sesgo.
 
 Ronda 4. Dos mejoras desde r03_sesgo: ponderar la regresión logarítmica por composición del test (25 %, r04_transporte) dio 55,183929; la regresión gamma ponderada (30 %, r04_gamma) obtuvo **55,182222**. Un intento adicional sin mejora, cinco acumulados. [Generador](experimentos/transferencia.py).
+
+Ronda 5. Calibrar los residuos por material y gama con intensidad 0,7 redujo el RMSE de r04_gamma a **55,173459** (r05_material). Dos intentos sin mejora, siete acumulados.
 
 ### Próximas entradas
 
