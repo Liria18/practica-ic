@@ -2,7 +2,7 @@
 
 ## 30 de noviembre de 2026
 
-**Mejor RMSE oficial: 54,365861.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
+**Mejor RMSE oficial: 54,356474.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
 
 [Evaluador oficial](https://ic2526p1.streamlit.app/) · [Modelo de partida del repositorio](https://github.com/Liria18/practica-ic/tree/2e26e621f5b92763d5d396b0cd53bd11d2d1a95d)
 
@@ -292,6 +292,8 @@ Ronda 78. Desde r77_margen, reforzar la corrección de cola baja por los percent
 Ronda 79. Desde r78_intensidad, ajustar los precios bajos más extremos por envío y margen en euros relativos a la temporada (percentil 96 sobre el precio relativo invertido, peso 2) obtuvo **54,373131** en r79_umbral. Dos descartes, ciento treinta y dos acumulados.
 
 Ronda 80. Desde r79_umbral, tres correcciones de cola baja por coste de envío y margen en euros (percentil 96) mejoraron. Por temporada con peso adicional 4 se obtuvo **54,365861** en r80_fuerza; por canal con peso 2, 54,369469 en r80_canal; por categoría con peso 2, 54,370966 en r80_categoria. Ciento treinta y dos descartes acumulados.
+
+Ronda 81. Desde r80_fuerza, añadir las correcciones de cola baja por envío y margen en euros (percentil 96, peso 2) dio 54,362891 por canal en r81_canal y 54,364299 por categoría en r81_categoria. Reforzar el ajuste por temporada con peso adicional 7 obtuvo **54,356474** en r81_temporada. Ciento treinta y dos descartes acumulados.
 
 ### Próximas entradas
 
