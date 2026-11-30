@@ -2,7 +2,7 @@
 
 ## 30 de noviembre de 2026
 
-**Mejor RMSE oficial: 54,607960.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
+**Mejor RMSE oficial: 54,602884.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
 
 [Evaluador oficial](https://ic2526p1.streamlit.app/) · [Modelo de partida del repositorio](https://github.com/Liria18/practica-ic/tree/2e26e621f5b92763d5d396b0cd53bd11d2d1a95d)
 
@@ -204,6 +204,8 @@ Ronda 34. Tres variantes sin mejora. Se conserva r33_envio y se alcanzan cincuen
 Ronda 35. Tres intentos sin mejora. Cincuenta y cinco descartes acumulados.
 
 Ronda 36. Estimar la cola alta por número de reseñas dentro y fuera de promoción (percentil 90, peso 1,5) obtuvo **54,607960** en r36_promo frente a r33_envio. Dos descartes, cincuenta y siete acumulados. Generador: experimentos/cola_segmentada.py.
+
+Ronda 37. Frente a r36_promo, reforzar la cola alta por promoción y reseñas (percentil 90, peso adicional 3) logró **54,602884** en r37_promo. La cola baja con las mismas variables (percentil 85, peso 2) dio 54,607689 en r37_bajo. Un descarte, cincuenta y ocho acumulados.
 
 ### Próximas entradas
 
