@@ -2,7 +2,7 @@
 
 ## 30 de noviembre de 2026
 
-**Mejor RMSE oficial: 54,191300.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
+**Mejor RMSE oficial: 54,187278.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
 
 [Evaluador oficial](https://ic2526p1.streamlit.app/) · [Modelo de partida del repositorio](https://github.com/Liria18/practica-ic/tree/2e26e621f5b92763d5d396b0cd53bd11d2d1a95d)
 
@@ -426,6 +426,8 @@ Ronda 145. Desde r143_mezcla, tres agrupaciones de descuento en euros y margen. 
 Ronda 146. Se entrenaron tres correcciones según la probabilidad de subestimar o sobreestimar en más de 50 euros. Ninguna superó r143_mezcla. Descartes acumulados: 236.
 
 Ronda 147. Desde r143_mezcla se calcularon percentiles por la combinación de canal y promoción. En la cola baja al percentil 99 con peso 9, r147_flete con flete relativo y margen obtuvo 54,192044 y r147_kilo con precio por peso y reputación llegó a 54,191300. Una variante empeoró. Descartes acumulados: 237.
+
+Ronda 148. Desde r147_kilo por canal y promoción, r148_refuerzo con precio por peso y reputación (cola baja, percentil 99, peso adicional 20) obtuvo 54,190402 y r148_extremo (percentil 99,5, peso 15) obtuvo 54,187278. r148_flete con flete relativo y margen (percentil 99, peso 7) obtuvo 54,191065. Descartes acumulados: 237.
 
 ### Próximas entradas
 
