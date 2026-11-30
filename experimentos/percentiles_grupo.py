@@ -28,10 +28,17 @@ if __name__ == '__main__':
     base = pd.read_csv(folder/(sys.argv[2]+'_Alberto_Conesa.csv'))
     assert base.id.equals(test.id)
     train, test = features(train, folds[:, 0]), features(test, pred[:, 0])
+    for rows, components in ((train, folds), (test, pred)):
+        rows['diferencia_arbol'] = components[:, 2] / components[:, 0]
+        rows['diferencia_cola'] = components[:, 3] / components[:, 0]
     ratio = train.price.to_numpy()/folds[:, 0]
     weights = np.clip(folds[:, 0]/np.median(folds[:, 0]), .4, 3)
     for spec in sys.argv[3:]:
         name, group, left, right, q, sign, weight = spec.split(':')
+        if "+" in group:
+            fields = group.split("+")
+            for rows in (train, test):
+                rows[group] = rows[fields].astype("string").fillna("<missing>").agg("|".join, axis=1)
         columns = []
         for column in (left, right):
             ranked = 'percentil_' + column

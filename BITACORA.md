@@ -6,6 +6,18 @@
 
 [Evaluador oficial](https://ic2526p1.streamlit.app/) · [Modelo de partida del repositorio](https://github.com/Liria18/practica-ic/tree/2e26e621f5b92763d5d396b0cd53bd11d2d1a95d)
 
+### Relevo tras la ronda 200
+
+La referencia para continuar es [r200_pais](submissions/r200_pais_Alberto_Conesa.csv), con un RMSE oficial de **54,108290** en Presencial. El archivo contiene las 2.000 predicciones en el orden de `data/raw/test.csv`. Para probar una nueva idea, usad esta versión como base y guardad el resultado con otro nombre.
+
+Para reproducir el último ajuste desde la raíz del repositorio con Python, NumPy y pandas:
+
+```sh
+python experimentos/refuerzo_por_grupo.py . r198_pais r121_reputacion r139_kilo replica200:country:.98:.25
+```
+
+El comando genera `submissions/replica200_Alberto_Conesa.csv`. Usa las predicciones guardadas de las tres versiones de entrada. Por país, calcula el percentil 98 del cambio relativo absoluto entre las rondas 121 y 139 y suma a la ronda 198 el 25 % del exceso con su signo original.
+
 ### Evolución de la mejor marca en Presencial
 
 | Versión | Cambio | RMSE oficial |
