@@ -2,7 +2,7 @@
 
 ## 30 de noviembre de 2026
 
-**Mejor RMSE oficial: 55,292234.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
+**Mejor RMSE oficial: 55,292118.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
 
 [Evaluador oficial](https://ic2526p1.streamlit.app/) · [Modelo de partida del repositorio](https://github.com/Liria18/practica-ic/tree/2e26e621f5b92763d5d396b0cd53bd11d2d1a95d)
 
@@ -13,7 +13,9 @@
 | Base | Mezcla del modelo del repositorio (70 %) y un modelo que estima la probabilidad de precios extremos (30 %) | 55,330188 |
 | Gama y categoría | Corrección del error relativo por combinación de gama de marca y categoría, con regularización | 55,307245 |
 | Ponderación lineal | Dar a cada producto un peso proporcional a su precio estimado al calcular la corrección. Regularización de 120 | 55,301852 |
-| Errores relativos acotados | Limitar los errores extremos dentro de cada gama antes de calcular la corrección por categoría | **55,295332** |
+| Errores relativos acotados | Limitar los errores extremos dentro de cada gama antes de calcular la corrección por categoría | 55,295332 |
+| Compresión suave | Reducir gradualmente la influencia de errores extremos por gama | 55,292234 |
+| Recentrado por marca | Recuperar parte del error medio de cada marca tras la compresión | **55,292118** |
 
 ### Otras pruebas oficiales en Presencial
 
@@ -58,6 +60,23 @@ Referencia inicial de 55,295332. Los cinco ficheros contienen las predicciones d
 La variante elegida mantiene las predicciones base, la ponderación por precio y la regularización de 120. Dentro de cada gama toma la mediana del error relativo como centro y calcula una escala de 2,5 veces la desviación absoluta mediana dividida por 0,67449. Aplica la transformación `centro + escala × tanh((error − centro) / escala)`, restaura la media ponderada del grupo y estima la corrección porcentual por gama y categoría. Mejoró 0,003098 puntos frente a la referencia.
 
 CSV de referencia en la copia de trabajo: `submissions/compresion_suave_Alberto_Conesa.csv`. SHA-256: `3190f9698d03ef8fd0c11ce993eb60eb0a987ff7cdaeacfc5ed862f2574f38e4`.
+
+### Ronda de escalas y recentrado del 30 de noviembre
+
+Base de 55,292234. Streamlit confirmó los seis envíos de Alberto Conesa en Presencial. Los nombres de fichero llevan el sufijo `_Alberto_Conesa.csv`.
+
+| Variante | RMSE oficial | Cambio frente a la base |
+|---|---:|---:|
+| `escala_categoria` | 55,292813 | +0,000579 |
+| `escala_asimetrica` | 55,293253 | +0,001019 |
+| `escala_combinada` | 55,293878 | +0,001644 |
+| `compresion_algebraica` | 55,292453 | +0,000219 |
+| `suave_intenso` | 55,293478 | +0,001244 |
+| `recentrado_marca` | **55,292118** | **−0,000116** |
+
+Se conserva el recentrado por marca como referencia oficial. Aplica el suavizado simétrico anterior dentro de cada gama y recupera parte de la diferencia entre el error medio ponderado de la marca y el de la gama eliminados por ese suavizado. La fracción recuperada es n/(n+120), donde n es el número de productos de entrenamiento de la marca. La ganancia se observó en este conjunto de prueba.
+
+El generador [escalas.py](experimentos/escalas.py) toma cinco argumentos en orden: CSV de entrenamiento, CSV de test, predicciones de entrenamiento fuera de muestra (`validacion_test67.csv`), predicciones base antes de calibrar (`final_test67.csv`) y carpeta de salida. SHA-256 del CSV ganador: `e24d8d1194b9cad052c4aedbf36e0dc719aa5e4427a14e128c228bc43288a776`.
 
 ### Próximas entradas
 
