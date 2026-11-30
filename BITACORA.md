@@ -2,7 +2,7 @@
 
 ## 30 de noviembre de 2026
 
-**Mejor RMSE oficial: 54,870221.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
+**Mejor RMSE oficial: 54,824695.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
 
 [Evaluador oficial](https://ic2526p1.streamlit.app/) · [Modelo de partida del repositorio](https://github.com/Liria18/practica-ic/tree/2e26e621f5b92763d5d396b0cd53bd11d2d1a95d)
 
@@ -170,6 +170,8 @@ Ronda 17. Frente a r15_doble, el extremo alto estimado con envío, peso y canal 
 Ronda 18. Frente a r17_envio, la cola inferior según canal, coste de envío y peso (percentil 92 sobre el precio relativo invertido, peso 1,2) obtuvo **54,879113** en r18_barato. Dos descartes, veintinueve acumulados.
 
 Ronda 19. Frente a r18_barato, ajustar la cola baja por peso (percentil 92, intensidad 1,7) logró **54,870221** en r19_peso. Dos descartes, treinta y uno acumulados. Trigésimo descarte: usar solamente coste de envío en la cola baja con peso 2 produjo 54,887944.
+
+Ronda 20. La curva por gama del coste estimado y la reputación (peso 1,3) consiguió **54,824695** en r20_coste frente a r19_peso. Dos descartes, treinta y tres acumulados. Generador: experimentos/magnitudes.py.
 
 ### Próximas entradas
 
