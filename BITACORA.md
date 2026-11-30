@@ -273,6 +273,8 @@ Ronda 69. Tres intentos sin mejora. Se conserva r68_fuerza con ciento doce desca
 
 Ronda 70. Tres intentos sin mejora. Se conserva r68_fuerza con ciento quince descartes acumulados.
 
+Ronda 71. Tres intentos sin mejora, ciento dieciocho descartes acumulados.
+
 ### Próximas entradas
 
 Registrar por fecha la versión de partida, el cambio probado, el nombre del CSV, el RMSE publicado en Presencial y la decisión de conservar o descartar la variante. Mantener la última mejor versión como referencia en la siguiente ronda.
