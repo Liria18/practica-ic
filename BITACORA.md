@@ -281,6 +281,8 @@ Ronda 73. Desde r72_material, sumar la corrección por país (reseñas y margen 
 
 Ronda 74. Desde r73_material, los percentiles por material de envío unitario y coste estimado (cola baja, percentil 90, peso 2) obtuvieron 54,398921 en r74_flete. Reseñas y margen neto (cola alta, percentil 93, peso 1,5) lograron **54,385227** en r74_neto. Centésimo vigésimo descarte: valoración y descuento en euros por material (cola baja, percentil 90, peso 2) dio 54,404127, un deterioro de 0,005053. Ciento veinte descartes acumulados.
 
+Ronda 75. Tres intentos sin mejora. Se conserva r74_neto con ciento veintitrés descartes acumulados.
+
 ### Próximas entradas
 
 Registrar por fecha la versión de partida, el cambio probado, el nombre del CSV, el RMSE publicado en Presencial y la decisión de conservar o descartar la variante. Mantener la última mejor versión como referencia en la siguiente ronda.
