@@ -2,7 +2,7 @@
 
 ## 30 de noviembre de 2026
 
-**Mejor RMSE oficial: 54,276952.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
+**Mejor RMSE oficial: 54,274859.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
 
 [Evaluador oficial](https://ic2526p1.streamlit.app/) · [Modelo de partida del repositorio](https://github.com/Liria18/practica-ic/tree/2e26e621f5b92763d5d396b0cd53bd11d2d1a95d)
 
@@ -362,6 +362,8 @@ Ronda 113. Desde r112_canal, añadir envío relativo y margen neto por gama (col
 Ronda 114. Desde r113_neto, reforzar envío relativo y margen neto por gama (cola baja, percentil 99, peso adicional 20) obtuvo **54,283828** en r114_fuerza. Sumar envío relativo y reseñas por gama con peso 10 alcanzó 54,288365 en r114_resenas. Un descarte, ciento ochenta y cinco acumulados.
 
 Ronda 115. Desde r114_fuerza, reforzar envío relativo y margen neto por gama (cola baja, percentil 99, peso adicional 35) obtuvo **54,276952** en r115_fuerza. Con envío relativo y reseñas por gama (peso 15), r115_resenas dio 54,281588. Un descarte, ciento ochenta y seis acumulados.
+
+Ronda 116. Desde r115_fuerza, sumar envío relativo y reseñas por gama (cola baja, percentil 99, peso 22) alcanzó **54,274859** en r116_resenas. Reforzar margen neto y envío relativo por gama con peso adicional 38 dio 54,275649 en r116_fuerza. Un descarte, ciento ochenta y siete acumulados.
 
 ### Próximas entradas
 
