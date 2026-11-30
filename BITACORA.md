@@ -447,6 +447,8 @@ Ronda 156. Desde r155_margen, precio por peso por canal y promoción. Con margen
 
 Ronda 157. Desde r156_neto, r157_refuerzo aplicó peso adicional 140 a precio por peso y margen_neto = (1 - descuento)/(1 - margen), por canal y promoción, cola baja al percentil 99,9. Obtuvo 54,135981. Dos variantes empeoraron. Descartes acumulados: 244.
 
+Ronda 158. Desde r157_refuerzo se probaron tres medidas de envío junto con el factor de margen y descuento. Ninguna superó la referencia. Descartes acumulados: 247.
+
 ### Próximas entradas
 
 Registrar por fecha la versión de partida, el cambio probado, el nombre del CSV, el RMSE publicado en Presencial y la decisión de conservar o descartar la variante. Mantener la última mejor versión como referencia en la siguiente ronda.
