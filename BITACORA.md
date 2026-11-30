@@ -529,6 +529,8 @@ Ronda 197. Tres agrupaciones del cambio entre r129_flete y r143_mezcla empeoraro
 
 Ronda 198. Desde r192_p98, intervalo r121_reputacion a r139_kilo, peso 0,45. r198_pais al percentil 98 obtuvo 54,108326 y r198_gama al 98,5 obtuvo 54,108478. Un descarte, 324 acumulados.
 
+Ronda 199. Tres variantes con menor peso no superaron r198_pais. Descartes acumulados: 327.
+
 ### Próximas entradas
 
 Registrar por fecha la versión de partida, el cambio probado, el nombre del CSV, el RMSE publicado en Presencial y la decisión de conservar o descartar la variante. Mantener la última mejor versión como referencia en la siguiente ronda.
