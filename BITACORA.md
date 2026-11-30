@@ -2,7 +2,7 @@
 
 ## 30 de noviembre de 2026
 
-**Mejor RMSE oficial: 54,133518.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
+**Mejor RMSE oficial: 54,131528.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
 
 [Evaluador oficial](https://ic2526p1.streamlit.app/) · [Modelo de partida del repositorio](https://github.com/Liria18/practica-ic/tree/2e26e621f5b92763d5d396b0cd53bd11d2d1a95d)
 
@@ -472,6 +472,8 @@ Ronda 168. Desde r163_amplio se probaron tres cruces de promoción con caracter�
 Ronda 169. Desde r163_amplio se probaron tres cruces del canal de venta con la predicción relativa del árbol y el margen. Ninguno superó la referencia. Descartes acumulados: 274.
 
 Ronda 170. Se atenuaron los mayores cambios relativos de r163_amplio respecto de dos antecesores. Ninguna de tres variantes superó la referencia. Descartes acumulados: 277.
+
+Ronda 171. Desde r163_amplio, se reforzó un 25 % la parte del cambio relativo que excede en magnitud el percentil 90 de los cambios absolutos, conservando el signo y expresando el ajuste en euros con la predicción del antecesor. r171_reciente usó r151_q997 y obtuvo 54,132287. r171_largo usó r139_kilo y obtuvo 54,131528. Un refuerzo global empeoró. Descartes acumulados: 278.
 
 ### Próximas entradas
 
