@@ -505,6 +505,8 @@ Ronda 185. Desde r184_pais, tres agrupaciones por precio predicho empeoraron. De
 
 Ronda 186. Tres agrupaciones comerciales no mejoraron r184_pais. Descartes acumulados: 304.
 
+Ronda 187. Tres ajustes por marca, país y material no mejoraron la referencia. Descartes acumulados: 307.
+
 ### Próximas entradas
 
 Registrar por fecha la versión de partida, el cambio probado, el nombre del CSV, el RMSE publicado en Presencial y la decisión de conservar o descartar la variante. Mantener la última mejor versión como referencia en la siguiente ronda.
