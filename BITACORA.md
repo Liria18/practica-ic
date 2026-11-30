@@ -269,6 +269,8 @@ Ronda 67. Desde r66_canal, comparar precio por unidad de peso y margen en euros 
 
 Ronda 68. Desde r67_margen, tres ajustes del precio por unidad de peso y margen en euros (cola alta, percentil 98) mejoraron. Dentro de la gama con peso adicional 4 se obtuvo **54,403373** en r68_fuerza; por marca con peso 2, 54,409229 en r68_marca; por categoría con peso 2, 54,419651 en r68_categoria. Ciento nueve descartes acumulados.
 
+Ronda 69. Tres intentos sin mejora. Se conserva r68_fuerza con ciento doce descartes acumulados.
+
 ### Próximas entradas
 
 Registrar por fecha la versión de partida, el cambio probado, el nombre del CSV, el RMSE publicado en Presencial y la decisión de conservar o descartar la variante. Mantener la última mejor versión como referencia en la siguiente ronda.
