@@ -463,6 +463,8 @@ Ronda 164. Tres combinaciones del componente de cola con variables comerciales d
 
 Ronda 165. Ninguna de tres variantes superó r163_amplio. Descarte 260: r165_flete combinó diferencia_cola y flete_unitario por canal y promoción, cola baja al percentil 99,9 y peso 30. Obtuvo 54,133716, un aumento de 0,000198. Descartes acumulados: 262.
 
+Ronda 166. Desde r163_amplio se probaron tres agrupaciones de componente de cola y flete unitario con peso reducido. Ninguna superó la referencia. Descartes acumulados: 265.
+
 ### Próximas entradas
 
 Registrar por fecha la versión de partida, el cambio probado, el nombre del CSV, el RMSE publicado en Presencial y la decisión de conservar o descartar la variante. Mantener la última mejor versión como referencia en la siguiente ronda.
