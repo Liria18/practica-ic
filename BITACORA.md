@@ -201,6 +201,8 @@ Ronda 33. La cola alta por reseñas y coste de envío unitario (percentil 90, pe
 
 Ronda 34. Tres variantes sin mejora. Se conserva r33_envio y se alcanzan cincuenta y dos descartes acumulados.
 
+Ronda 35. Tres intentos sin mejora. Cincuenta y cinco descartes acumulados.
+
 ### Próximas entradas
 
 Registrar por fecha la versión de partida, el cambio probado, el nombre del CSV, el RMSE publicado en Presencial y la decisión de conservar o descartar la variante. Mantener la última mejor versión como referencia en la siguiente ronda.
