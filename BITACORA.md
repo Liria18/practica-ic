@@ -2,7 +2,7 @@
 
 ## 30 de noviembre de 2026
 
-**Mejor RMSE oficial: 54,124951.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
+**Mejor RMSE oficial: 54,124778.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
 
 [Evaluador oficial](https://ic2526p1.streamlit.app/) · [Modelo de partida del repositorio](https://github.com/Liria18/practica-ic/tree/2e26e621f5b92763d5d396b0cd53bd11d2d1a95d)
 
@@ -482,6 +482,8 @@ Ronda 173. Desde r172_refuerzo se añadió el exceso del cambio relativo de r139
 Ronda 174. Desde r173_p85 se evaluó el refuerzo por sentido del cambio relativo de r139_kilo a r163_amplio, percentil 80 y peso adicional 0,55. Descarte 280: r174_baja reforzó solo los descensos por encima del umbral en magnitud. Obtuvo 54,125678, aumentando el RMSE en 0,000727. Tres descartes en la ronda, 281 acumulados.
 
 Ronda 175. Desde r173_p85 se probaron tres pares de versiones para medir el cambio relativo. Ninguno superó la referencia. Descartes acumulados: 284.
+
+Ronda 176. Desde r173_p85, r176_canal aplicó el percentil 85 de la magnitud del cambio relativo de r139_kilo a r163_amplio dentro de cada canal. Reforzó el exceso con peso adicional 0,25 y obtuvo 54,124778. Dos variantes empeoraron. Descartes acumulados: 286.
 
 ### Próximas entradas
 
