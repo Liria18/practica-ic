@@ -419,6 +419,8 @@ Ronda 142. Se evaluaron tres correcciones por gama al percentil 98,5 desde r139_
 
 Ronda 143. r143_mezcla promedió a partes iguales las predicciones de r139_kilo y r139_categoria alineadas por id. Obtuvo 54,192304 frente a 54,192504 de r139_kilo. Dos correcciones alternativas empeoraron. Descartes acumulados: 227.
 
+Ronda 144. Tres ajustes con valoración sobre r143_mezcla. Ninguno superó la referencia. Descartes acumulados: 230.
+
 ### Próximas entradas
 
 Registrar por fecha la versión de partida, el cambio probado, el nombre del CSV, el RMSE publicado en Presencial y la decisión de conservar o descartar la variante. Mantener la última mejor versión como referencia en la siguiente ronda.
