@@ -467,6 +467,8 @@ Ronda 166. Desde r163_amplio se probaron tres agrupaciones de componente de cola
 
 Ronda 167. Desde r163_amplio se probaron tres cruces de temporada con precio por peso y el factor de margen y descuento. Ninguno superó la referencia. Descartes acumulados: 268.
 
+Ronda 168. Desde r163_amplio se probaron tres cruces de promoción con características del producto. Ninguno superó la referencia. Descartes acumulados: 271.
+
 ### Próximas entradas
 
 Registrar por fecha la versión de partida, el cambio probado, el nombre del CSV, el RMSE publicado en Presencial y la decisión de conservar o descartar la variante. Mantener la última mejor versión como referencia en la siguiente ronda.
