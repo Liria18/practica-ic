@@ -95,6 +95,10 @@ En el modelo ganador el precio relativo es el cociente entre el precio real y el
 
 Generadores: [niveles_precio.py](experimentos/niveles_precio.py) y [principal_tweedie.py](experimentos/principal_tweedie.py). Reciben los CSV de entrenamiento y test, la carpeta de predicciones anteriores y la carpeta de salida. CSV ganador en la copia local: `submissions/umbral_por_gama_Alberto_Conesa.csv`. SHA-256: `74857bc0063b121506d0b455746941fd20abae5ec60a06e2f43847af6bdd3a26`.
 
+### Diagnóstico de datos y prioridades de experimentación
+
+El 10 % con mayor precio estimado concentra el 35,47 % del error cuadrático de la referencia histórica. El primer experimento propuesto es un especialista con correcciones en euros para productos caros. [Informe, gráficos y alternativas](analisis/precios/README.md). Esta entrada no añade una entrega oficial. Se conserva 55,288358.
+
 ### Próximas entradas
 
 Registrar por fecha la versión de partida, el cambio probado, el nombre del CSV, el RMSE publicado en Presencial y la decisión de conservar o descartar la variante. Mantener la última mejor versión como referencia en la siguiente ronda.
