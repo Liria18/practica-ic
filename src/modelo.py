@@ -7,26 +7,53 @@ Reglas (ver README.md):
 - Se mide con `python -m src.evaluar` (validación cruzada de 5 folds, semilla 42).
 - Si tu RMSE CV es más bajo que el de README.md, abre un PR que sustituya este
   fichero (y lo que necesites en preprocessing.py / models.py).
+
+Modelo actual: mezcla de tres modelos que se complementan.
+- 0.30 x Splines sobre log(price) con smearing por marca (el modelo anterior del grupo).
+- 0.45 x GLM Gamma (enlace log) con numéricas lineales + splines y one-hot.
+  Predice directamente la media en euros. Selección de atributos: sin discount,
+  is_promo, margen_neto, envio_por_kg, margin ni material_missing (su información
+  ya está en otras variables y solo añadían varianza).
+- 0.25 x LightGBM sobre log(price), 5 semillas, smearing variable por marca,
+  promoción y descuento. num_leaves=2: árboles de un corte, modelo aditivo
+  (en escala log no hay interacciones que captar).
+- Variable nueva verano_promo (interacción season x is_promo) en add_features().
+Hiperparámetros, variables y pesos elegidos con Optuna y validación cruzada
+REPETIDA (6 particiones de 5 folds): la mezcla gana al modelo anterior en las 6.
 """
-from src.models import MezclaRegressor, lgbm_log, spline_log
+from src.models import MezclaPonderada, PromedioRegressor, gamma_splines, lgbm_log_smearing_variable, spline_log
 
 # Nombre corto y autor, aparecen al ejecutar evaluar/train
-DESCRIPCION = "Mezcla 0.85 Splines (log price, smearing por marca) + 0.15 LightGBM (log price)"
-AUTOR = "Grupo"
+DESCRIPCION = "Mezcla 0.30 Splines log + 0.45 GLM Gamma splines + 0.25 LightGBM aditivo x5 (Optuna, CV repetida)"
+AUTOR = "Irene"
 
-# Splines: 5 nodos y alpha 0.3 (los mejores en CV entre 4-8 nodos y alpha 0.03-3)
+# --- Splines (modelo anterior del grupo) ---
 PARAMS_SPLINES = dict(n_knots=5, alpha=0.3, smearing="brand")
-# LightGBM: los mismos hiperparámetros que eligió Jose en notebooks/04_tuning.ipynb
+
+# --- GLM Gamma (Optuna, CV repetida) ---
+NUMERICAS_GLM = [
+    "weight_kg", "rating", "reviews", "shipping_cost",
+    "log_weight", "log_reviews", "tier_num", "factor_descuento", "log_shipping",
+    "log_factor_descuento", "log_factor_margen", "verano_promo",
+]
+PARAMS_GLM = dict(alpha=1.1e-3, n_knots=7, numericas=NUMERICAS_GLM)
+
+# --- LightGBM (Optuna, CV repetida) ---
 MEJORES_PARAMS_LGBM = dict(
-    n_estimators=800, learning_rate=0.04, num_leaves=3, min_child_samples=20,
-    colsample_bytree=0.7, reg_lambda=5,
+    n_estimators=1000, learning_rate=0.0542, num_leaves=2, min_child_samples=20,
+    colsample_bytree=0.7785, subsample=0.8053, reg_lambda=2.0323,
 )
-PESO_SPLINES = 0.85
+SEMILLAS_LGBM = [0, 1, 2, 3, 4]
+
+PESOS = [0.30, 0.45, 0.25]  # splines, GLM Gamma, LightGBM
 
 
 def build_final_model():
-    return MezclaRegressor(
-        modelo_a=spline_log(**PARAMS_SPLINES),
-        modelo_b=lgbm_log(**MEJORES_PARAMS_LGBM),
-        peso=PESO_SPLINES,
+    return MezclaPonderada(
+        modelos=[
+            spline_log(**PARAMS_SPLINES),
+            gamma_splines(**PARAMS_GLM),
+            PromedioRegressor([lgbm_log_smearing_variable(**MEJORES_PARAMS_LGBM, random_state=s) for s in SEMILLAS_LGBM]),
+        ],
+        pesos=PESOS,
     )

@@ -27,6 +27,7 @@ NUEVAS_NUMERICAS = [
     "log_shipping",
     "log_factor_descuento",
     "log_factor_margen",
+    "verano_promo",
 ]
 
 
@@ -55,6 +56,10 @@ def add_features(df: pd.DataFrame) -> pd.DataFrame:
     # log(peso) sin el +1: en log-log la relación peso-precio es casi una recta.
     # Solo la usa el modelo de splines (no está en NUEVAS_NUMERICAS).
     out["log_peso"] = np.log(out["weight_kg"])
+    # Interacción season x is_promo: en verano las promociones suben el precio
+    # ~5 % más de lo que explican season e is_promo por separado (única
+    # interacción clara en los residuos del modelo lineal).
+    out["verano_promo"] = ((out["season"] == "Verano") & (out["is_promo"] == 1)).astype(int)
     return out
 
 
@@ -107,3 +112,25 @@ def build_spline_preprocessor(n_knots: int = 5) -> ColumnTransformer:
         ("num", SplineTransformer(n_knots=n_knots, degree=3), SPLINE_NUMERICAS),
         ("bin", "passthrough", ["is_promo"]),
     ])
+
+
+def build_glm_preprocessor(n_knots: int = 7, numericas=None) -> ColumnTransformer:
+    """Preprocesado del GLM Gamma: cada numérica entra lineal (escalada) y en splines.
+
+    numericas: lista de columnas a usar (selección de atributos). Por defecto todas.
+    Las categóricas van en one-hot.
+    """
+    numericas = list(numericas) if numericas is not None else NUMERIC + NUEVAS_NUMERICAS
+    lineal = Pipeline([("imputer", SimpleImputer(strategy="median")), ("scaler", StandardScaler())])
+    splines = Pipeline([
+        ("imputer", SimpleImputer(strategy="median")),
+        ("scaler", StandardScaler()),
+        ("spline", SplineTransformer(n_knots=n_knots, degree=3)),
+    ])
+    categoricas = Pipeline([
+        ("imputer", SimpleImputer(strategy="constant", fill_value="Desconocido")),
+        ("encoder", OneHotEncoder(handle_unknown="ignore")),
+    ])
+    return ColumnTransformer(
+        [("lin", lineal, numericas), ("spl", splines, numericas), ("cat", categoricas, CATEGORICAL)]
+    )
