@@ -14,6 +14,18 @@ Modelo de regresión que predice `price` de productos de e-commerce. Métrica: *
 
 El historial de modelos que han ido sustituyendo al anterior está en [HISTORIAL.md](HISTORIAL.md).
 
+### Resultado de Alberto en el evaluador web
+
+| | |
+|---|---|
+| **Entrega** | [Ronda 200 · predicciones finales](submissions/r200_pais_Alberto_Conesa.csv) |
+| **Autor y modalidad** | Alberto Conesa · Presencial |
+| **RMSE web (2.000 productos)** | 55,330188 en la mezcla inicial → **54,108290** en la ronda 200 |
+
+La mezcla inicial combinaba el modelo del grupo (70 %) con un modelo de precios extremos (30 %). Las variantes se eligieron con el RMSE de la web. El último ajuste reforzó por país los cambios de predicción que superaban el percentil 98. Se registraron 329 descartes hasta el cierre.
+
+[Hitos y mejoras en el historial](HISTORIAL.md#experimentos-en-presencial) · [Bitácora completa](BITACORA.md) · [Cómo reproducir la entrega](#continuar-el-trabajo-de-alberto-desde-la-ronda-200)
+
 ## Forma de trabajo: el mejor modelo se queda
 
 No hay reparto de tareas. En `main` siempre está **el mejor modelo que tenemos**. Cualquiera puede intentar mejorarlo, y si lo consigue, lo sustituye.
@@ -50,7 +62,8 @@ src/preprocessing.py variables nuevas y ColumnTransformer
 src/models.py        modelos base y utilidades de validación cruzada
 src/config.py        rutas, semilla, columnas (no tocar)
 notebooks/           EDA, preprocesado, comparación de modelos, tuning e informe
-submissions/         aquí se generan los CSV (no se suben a GitHub)
+experimentos/        variantes y ajustes documentados en la bitácora
+submissions/         entregas generadas y cuatro CSV de referencia para la ronda 200
 ```
 
 ## Instalación (Windows, PowerShell en VS Code)
