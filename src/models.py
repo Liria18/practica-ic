@@ -9,12 +9,14 @@ import pandas as pd
 from lightgbm import LGBMRegressor
 from sklearn.base import BaseEstimator, RegressorMixin, clone
 from sklearn.ensemble import HistGradientBoostingRegressor, RandomForestRegressor
-from sklearn.linear_model import LinearRegression, Ridge
+from sklearn.compose import ColumnTransformer
+from sklearn.linear_model import GammaRegressor, LinearRegression, PoissonRegressor, Ridge
 from sklearn.model_selection import KFold, cross_val_predict
 from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 from src.config import N_FOLDS, RANDOM_STATE
-from src.preprocessing import build_preprocessor, build_spline_preprocessor
+from src.preprocessing import build_glm_preprocessor, build_preprocessor, build_spline_preprocessor
 
 
 class LogTargetRegressor(BaseEstimator, RegressorMixin):
@@ -109,7 +111,7 @@ def ridge_log(alpha=1.0):
     return LogTargetRegressor(Pipeline([("prep", build_preprocessor()), ("model", Ridge(alpha=alpha))]))
 
 
-def lgbm_log(**params):
+def lgbm_log(extra_numericas=(), **params):
     """LightGBM sobre log(price). Los árboles no necesitan escalado ni one-hot."""
     base = dict(
         n_estimators=800, learning_rate=0.02, num_leaves=7, min_child_samples=40,
@@ -118,8 +120,87 @@ def lgbm_log(**params):
     )
     base.update(params)
     return LogTargetRegressor(
-        Pipeline([("prep", build_preprocessor(escalar=False, onehot=False)), ("model", LGBMRegressor(**base))])
+        Pipeline([("prep", build_preprocessor(escalar=False, onehot=False, extra_numericas=extra_numericas)),
+                  ("model", LGBMRegressor(**base))])
     )
+
+
+class LogTargetSmearingVariable(BaseEstimator, RegressorMixin):
+    """Como LogTargetRegressor, pero el factor de smearing depende del producto.
+
+    El ruido (en escala log) no es igual para todos: es mayor en las marcas
+    Premium, menor con promoción y menor cuanto más descuento, y los picos de
+    precio (2-6 veces lo esperado) son más frecuentes en esos mismos grupos.
+    Como el RMSE premia predecir la MEDIA, se predice
+    exp(pred_log) * E[exp(residuo) | x], estimando ese factor con un GLM de
+    Poisson (enlace log) sobre `cols_varianza`.
+    """
+
+    CATEGORICAS = ("category", "brand", "brand_tier", "material", "season", "channel", "country")
+
+    def __init__(self, regressor=None, cols_varianza=("brand", "is_promo", "discount"), alpha=1e-3):
+        self.regressor = regressor
+        self.cols_varianza = cols_varianza
+        self.alpha = alpha
+
+    def fit(self, X, y):
+        y_log = np.log(np.asarray(y, dtype=float))
+        self.regressor_ = clone(self.regressor).fit(X, y_log)
+        ratio = np.exp(y_log - self.regressor_.predict(X))
+        cats = [c for c in self.cols_varianza if c in self.CATEGORICAS]
+        nums = [c for c in self.cols_varianza if c not in self.CATEGORICAS]
+        prep = ColumnTransformer([("num", StandardScaler(), nums), ("cat", OneHotEncoder(handle_unknown="ignore"), cats)])
+        self.factor_ = Pipeline([("prep", prep), ("glm", PoissonRegressor(alpha=self.alpha, max_iter=3000))]).fit(X, ratio)
+        return self
+
+    def predict(self, X):
+        return np.exp(self.regressor_.predict(X)) * self.factor_.predict(X)
+
+
+class PromedioRegressor(BaseEstimator, RegressorMixin):
+    """Media simple de varios modelos (p. ej. el mismo LightGBM con distintas semillas)."""
+
+    def __init__(self, modelos=()):
+        self.modelos = modelos
+
+    def fit(self, X, y):
+        self.modelos_ = [clone(m).fit(X, y) for m in self.modelos]
+        return self
+
+    def predict(self, X):
+        return np.mean([m.predict(X) for m in self.modelos_], axis=0)
+
+
+class MezclaPonderada(BaseEstimator, RegressorMixin):
+    """Media ponderada de varios modelos: sum(peso_i * modelo_i)."""
+
+    def __init__(self, modelos=(), pesos=()):
+        self.modelos = modelos
+        self.pesos = pesos
+
+    def fit(self, X, y):
+        self.modelos_ = [clone(m).fit(X, y) for m in self.modelos]
+        return self
+
+    def predict(self, X):
+        return np.sum([p * m.predict(X) for p, m in zip(self.pesos, self.modelos_)], axis=0)
+
+
+def gamma_splines(alpha=1.1e-3, n_knots=7, numericas=None):
+    """GLM Gamma con enlace log sobre numéricas (lineal + splines) y one-hot.
+
+    Predice directamente la media del precio en euros (enlace log = efectos
+    multiplicativos), así que no necesita deshacer el logaritmo ni smearing.
+    """
+    return Pipeline([
+        ("prep", build_glm_preprocessor(n_knots=n_knots, numericas=numericas)),
+        ("model", GammaRegressor(alpha=alpha, max_iter=5000)),
+    ])
+
+
+def lgbm_log_smearing_variable(**params):
+    """LightGBM sobre log(price) con factor de smearing que depende del producto."""
+    return LogTargetSmearingVariable(lgbm_log(extra_numericas=("verano_promo",), **params).regressor)
 
 
 def get_models() -> dict:

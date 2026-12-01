@@ -16,7 +16,20 @@ if __package__:
 else:
     from niveles_precio import design
     from referencia_diagnostico import predict, splines, interactions
-from src.modelo import build_final_model
+from src.models import MezclaRegressor, lgbm_log, spline_log
+
+
+def build_final_model():
+    """Modelo del grupo con el que se construyó la base de Alberto (52,297 en CV).
+
+    Se fija aquí para que la base no cambie aunque src.modelo cambie de modelo.
+    """
+    return MezclaRegressor(
+        modelo_a=spline_log(n_knots=5, alpha=0.3, smearing="brand"),
+        modelo_b=lgbm_log(n_estimators=800, learning_rate=0.04, num_leaves=3, min_child_samples=20,
+                          colsample_bytree=0.7, reg_lambda=5),
+        peso=0.85,
+    )
 from src.preprocessing import add_features
 
 

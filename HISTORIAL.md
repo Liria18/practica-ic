@@ -6,6 +6,7 @@ Cada vez que un modelo sustituye al anterior se añade una fila (la más recient
 |---|---|---|---|---|
 | 2026-11-24 | Jose | Mezcla 0.7 Ridge (log price) + 0.3 LightGBM (log price) | 52.381 | versión base |
 | 2026-11-25 | Grupo | Mezcla 0.85 Splines (log price, smearing por marca) + 0.15 LightGBM (log price) | 52.297 | -0,084 respecto a 52.381 |
+| 2026-12-01 | Irene | Mezcla 0.30 Splines log + 0.45 GLM Gamma splines (selección de variables) + 0.25 LightGBM aditivo x5 semillas, variable verano_promo; Optuna y CV repetida (gana en 6/6 particiones) | 52.203 | -0,094 respecto a 52.297 |
 
 ## Experimentos en Presencial
 

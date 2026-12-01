@@ -8,9 +8,9 @@ Modelo de regresión que predice `price` de productos de e-commerce. Métrica: *
 
 | | |
 |---|---|
-| **Modelo** | Mezcla 0.85 Splines (log price, smearing por marca) + 0.15 LightGBM (log price) |
-| **Autor** | Grupo |
-| **RMSE CV (5 folds)** | **52.297** |
+| **Modelo** | Mezcla 0.30 Splines log + 0.45 GLM Gamma splines + 0.25 LightGBM aditivo x5 (Optuna, CV repetida) |
+| **Autor** | Irene |
+| **RMSE CV (5 folds)** | **52.203** |
 
 El historial de modelos que han ido sustituyendo al anterior está en [HISTORIAL.md](HISTORIAL.md).
 
@@ -102,6 +102,6 @@ Para continuar desde esas predicciones, usad el archivo generado como base y gua
 python experimentos/refuerzo_por_grupo.py . r200_pais r121_reputacion r139_kilo ensayo:country:.98:.10
 ```
 
-Este ejemplo escribe `submissions/ensayo_Alberto_Conesa.csv`. Para estudiar la parte entrenable de Alberto desde los datos originales, ejecutad `python -m src.train EquipoBase --modelo alberto-base`. Esta opción ajusta la mezcla con CatBoost, splines y LightGBM sobre `train.csv` y genera predicciones sin leer entregas anteriores. Su RMSE histórico en validación cruzada es **52,349**. El modo predeterminado `grupo` sigue usando el modelo de `src.modelo`, evaluado con `python -m src.evaluar` (**52,297** en CV).
+Este ejemplo escribe `submissions/ensayo_Alberto_Conesa.csv`. Para estudiar la parte entrenable de Alberto desde los datos originales, ejecutad `python -m src.train EquipoBase --modelo alberto-base`. Esta opción ajusta la mezcla con CatBoost, splines y LightGBM sobre `train.csv` y genera predicciones sin leer entregas anteriores. Su RMSE histórico en validación cruzada es **52,349**. El modo predeterminado `grupo` sigue usando el modelo de `src.modelo`, evaluado con `python -m src.evaluar` (**52,203** en CV).
 
 [Bitácora de las 200 rondas](BITACORA.md)
