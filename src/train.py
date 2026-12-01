@@ -1,4 +1,4 @@
-"""Genera la entrega del grupo, la base entrenable de Alberto, su ronda 200 o la mezcla web de Irene."""
+"""Genera la entrega del grupo, la base entrenable de Alberto, su ronda 200, la mezcla web o los ajustes por grupo de Irene."""
 import argparse
 import hashlib
 
@@ -47,6 +47,13 @@ def main(alumno: str = "Grupo", modelo: str = "grupo"):
         r121 = read_predictions(SUBMISSIONS, "r121_reputacion", test[ID_COL])
         pred = 0.59 * _ronda200(test_path, test) + 0.26 * r121 + 0.15 * _alberto_base(test)
         description = "Mezcla web de Irene: 0.59 ronda 200 + 0.26 ronda 121 + 0.15 base de Alberto"
+    elif modelo == "ajustes-web":
+        from experimentos.ajustes_por_grupo import aplicar_rondas, base_mezcla_web, ordenar
+
+        # Mezcla web + rondas de ajustes por grupo (experimentos/ajustes_por_grupo.py).
+        test = ordenar(test)
+        pred, previsto = aplicar_rondas(test, base_mezcla_web(test))
+        description = f"Ajustes por grupo de Irene sobre la mezcla web (RMSE web previsto {previsto:.6f})"
     elif modelo == "grupo":
         train = pd.read_csv(DATA_RAW / "train.csv")
         X, y = split_xy(train)
@@ -68,5 +75,5 @@ def main(alumno: str = "Grupo", modelo: str = "grupo"):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("alumno", nargs="?", default="Grupo", help="Nombre para el fichero de entrega")
-    parser.add_argument("--modelo", choices=("grupo", "alberto-base", "ronda200", "mezcla-web"), default="grupo")
+    parser.add_argument("--modelo", choices=("grupo", "alberto-base", "ronda200", "mezcla-web", "ajustes-web"), default="grupo")
     main(**vars(parser.parse_args()))

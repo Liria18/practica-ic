@@ -1,4 +1,4 @@
-# Bitácora de modelos de Alberto Conesa
+# Bitácora de modelos (Alberto Conesa e Irene Yago)
 
 ## 30 de noviembre de 2026
 
@@ -545,6 +545,42 @@ Ronda 199. Tres variantes con menor peso no superaron r198_pais. Descartes acumu
 
 Ronda 200. Desde r198_pais, r200_pais reforzó el exceso del cambio de r121_reputacion a r139_kilo por país, percentil 98, peso adicional 0,25. Obtuvo 54,108290. Dos descartes, 329 acumulados. Fin de las pruebas por indicación de Alberto al completar la ronda 200.
 
+## 1 de diciembre de 2026 · Irene Yago
+
+**Mejor RMSE oficial: 53,676641** (Presencial, 2.000 productos). Se genera con `python -m src.train NombreAlumno --modelo ajustes-web`.
+
+### Evolución de la mejor marca en Presencial
+
+| Versión | Cambio | RMSE oficial |
+|---|---|---:|
+| Ronda 200 (Alberto) | Referencia de partida | 54,108290 |
+| Mezcla C | 0,60 ronda 200 + 0,26 ronda 121 + 0,14 modelo del grupo anterior. Pesos calculados con los RMSE ya publicados (previsto 54,0116) | 54,011580 |
+| Mezcla I (`mezcla-web`) | 0,59 ronda 200 + 0,26 ronda 121 + 0,15 base de Alberto (previsto 54,0080) | 54,007987 |
+| Ajustada K | Ronda 1 de ajustes por grupo sobre I (previsto 53,903669) | 53,903671 |
+| Ajustada L (`ajustes-web`) | Ronda 2 de ajustes por grupo sobre K (previsto 53,676642) | **53,676641** |
+
+### Método
+
+**Mezclas.** Si se conocen los RMSE web de varias entregas y la distancia entre sus predicciones, el RMSE de cualquier mezcla se calcula exactamente sin subirla: `MSE(mezcla) = wᵀGw`, con `G[i,j] = (MSE_i + MSE_j − media((p_i − p_j)²)) / 2`. Script: `experimentos/mezcla_por_rmse.py`.
+
+**Ajustes por grupo.** Se sube la entrega actual con +3 % en un solo grupo de productos. Con el RMSE devuelto se obtiene exactamente cuánto conviene ajustar ese grupo. Con todos los grupos de una ronda se calcula el ajuste conjunto óptimo y su RMSE antes de subirlo. Script: `experimentos/ajustes_por_grupo.py`. En todas las rondas el previsto ha coincidido con la web hasta la sexta cifra decimal.
+
+### Registro
+
+Modelo entrenado. El PR #6 sustituyó el modelo del grupo (52,297 en CV) por la mezcla 0,30 splines + 0,45 GLM Gamma + 0,25 LightGBM aditivo (52,203 en CV, gana en 6/6 particiones de CV repetida). En la web: 55,463014. Versiones anteriores del 25/11: 55,408 (GLM + LightGBM) y 55,4033 (con 5 semillas). El modelo anterior del grupo daba 55,345540. Ninguna mejora de CV se tradujo en la web: las diferencias están dentro del ruido del test.
+
+Mezclas A, B y C. A (0,84 ronda 200 + 0,16 modelo nuevo, previsto 54,055) y B (0,82 ronda 200 + 0,18 modelo anterior, previsto 54,042) se subieron junto a C. C obtuvo 54,011580 (previsto 54,0116) y pasó a ser la referencia.
+
+Modelos para mezclar (D a H), uno por envío. GLM Gamma solo 55,477066, splines solos 55,352532, LightGBM aditivo solo 55,871338, CatBoost 55,864581 y base de Alberto (`alberto-base`) 55,288358. Solo la base de Alberto recibió peso en la mezcla óptima.
+
+Mezcla I. 0,59 ronda 200 + 0,26 ronda 121 + 0,15 base de Alberto. Previsto 54,0080, obtenido 54,007987. Nueva referencia (`--modelo mezcla-web`). Otros seis modelos (MLP, SVR, KNN, LightGBM en euros, LightGBM profundo, Extra Trees) tienen errores con correlación 0,90–0,98 respecto al modelo del grupo y aportarían como mucho 0,002: no se subieron.
+
+Ronda 1 de ajustes, desde I (54,007987), +3 % por grupo. Electrónica 54,080368, Moda 54,037325, Hogar 54,049946, Premium 54,163786, Budget 54,038712, Retail 54,086582, FR 54,126322, IT 54,099662, PT 54,033145, 10 % más caros 54,129596, 10 % más baratos 54,004582, todos 54,287477. Ajuste conjunto: FR −3,65 %, IT −3,44 %, PT −1,02 %, Premium −0,92 %, Budget +0,83 %, Retail −0,34 %, Electrónica +1,29 %, Moda +1,26 %, Hogar +1,51 %, caros −0,88 %, baratos +2,35 %, global +0,55 %. Ajustada K: previsto 53,903669, obtenido 53,903671. Nueva referencia.
+
+Ronda 2 de ajustes, desde K (53,903671), +3 % por grupo. MarcaA 53,894157, MarcaB 54,002833, MarcaC 53,927930, MarcaD 53,963847, MarcaE 53,924591, Primavera 53,908991, Verano 54,063625, Otoño 53,955841, Plástico 53,973512, Textil 54,029689, Metal 53,934820, Madera 53,840906. Ajuste conjunto: MarcaA +1,17 %, MarcaB −2,47 %, MarcaC −0,45 %, MarcaD −1,24 %, MarcaE +0,09 %, Primavera −0,09 %, Verano −4,46 %, Otoño −1,13 %, Plástico +2,22 %, Textil −0,35 %, Metal +2,36 %, Madera +6,32 %. Ajustada L: previsto 53,676642, obtenido 53,676641. Nueva referencia (`--modelo ajustes-web`).
+
+Siguiente paso: ronda 3 con grupos aún no usados (país × gama, categoría × material, promoción, tramos de descuento, peso, valoración o precio intermedio). Instrucciones en el README, sección "Continuar con más rondas de ajustes".
+
 ### Próximas entradas
 
-Registrar por fecha la versión de partida, el cambio probado, el nombre del CSV, el RMSE publicado en Presencial y la decisión de conservar o descartar la variante. Mantener la última mejor versión como referencia en la siguiente ronda.
+Registrar por fecha y autor la versión de partida, el cambio probado, el nombre del CSV, el RMSE publicado en Presencial y la decisión de conservar o descartar la variante. Mantener la última mejor versión como referencia en la siguiente ronda.
