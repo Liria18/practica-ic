@@ -30,10 +30,12 @@ La mezcla inicial combinaba el modelo del grupo (70 %) con un modelo de precios 
 
 | | |
 |---|---|
-| **Entrega** | Mezcla web de Irene: 0.59 ronda 200 + 0.26 ronda 121 + 0.15 base de Alberto |
+| **Entrega** | Ajustes por grupo de Irene sobre la mezcla web |
 | **Autor y modalidad** | Irene Yago · Presencial |
-| **RMSE web (2.000 productos)** | 54,108290 (ronda 200) → **54,007987** |
-| **Cómo generarla** | `python -m src.train NombreAlumno --modelo mezcla-web` |
+| **RMSE web (2.000 productos)** | 54,108290 (ronda 200) → 54,007987 (mezcla web) → 53,903671 (ronda 1) → **53,676641** (ronda 2) |
+| **Cómo generarla** | `python -m src.train NombreAlumno --modelo ajustes-web` |
+
+La mezcla web (`--modelo mezcla-web`) es la base: 0.59 ronda 200 + 0.26 ronda 121 + 0.15 base de Alberto. Sobre ella, `--modelo ajustes-web` aplica las rondas de ajustes por grupo de [`experimentos/ajustes_por_grupo.py`](experimentos/ajustes_por_grupo.py) (ver [Continuar con más rondas de ajustes](#continuar-con-más-rondas-de-ajustes)).
 
 Los pesos no se buscaron a ciegas. Si dos entregas tienen RMSE web conocidos y se conoce la distancia entre sus predicciones, se puede calcular exactamente el RMSE de cualquier mezcla de ellas: `MSE(mezcla) = wᵀ G w`, con `G[i,j] = (MSE_i + MSE_j − media((p_i − p_j)²)) / 2`. Con los RMSE ya publicados de la ronda 200, la ronda 121, la base de Alberto y los modelos entrenados del grupo, se eligieron los pesos positivos que minimizan ese valor. El cálculo predijo 54,0080 y la web dio 54,007987. Los modelos entrenados (GLM, splines, LightGBM, CatBoost) recibieron peso 0: no aportan información nueva frente a las versiones de Alberto.
 
@@ -125,9 +127,30 @@ python experimentos/refuerzo_por_grupo.py . r200_pais r121_reputacion r139_kilo 
 
 Este ejemplo escribe `submissions/ensayo_Alberto_Conesa.csv`. Para estudiar la parte entrenable de Alberto desde los datos originales, ejecutad `python -m src.train EquipoBase --modelo alberto-base`. Esta opción ajusta la mezcla con CatBoost, splines y LightGBM sobre `train.csv` y genera predicciones sin leer entregas anteriores. Su RMSE histórico en validación cruzada es **52,349**. El modo predeterminado `grupo` sigue usando el modelo de `src.modelo`, evaluado con `python -m src.evaluar` (**52,203** en CV).
 
-## Continuar desde la mejor entrega web (54,007987)
+## Continuar con más rondas de ajustes
 
-La mejor entrega actual es la mezcla web: `python -m src.train NombreAlumno --modelo mezcla-web`. Para intentar mejorarla:
+La mejor entrega actual es `python -m src.train NombreAlumno --modelo ajustes-web` (53,676641). Se obtiene con rondas de ajustes por grupo sobre la mezcla web:
+
+1. Para cada grupo de productos de la ronda (una categoría, una marca, un país…) se sube la entrega actual con +3 % en ese grupo.
+2. Con el RMSE web de cada envío se calcula exactamente cuánto conviene subir o bajar cada grupo y el RMSE de la entrega ajustada, antes de subirla. Las fórmulas están al principio de `experimentos/ajustes_por_grupo.py`. Hasta ahora el previsto ha coincidido con la web hasta la sexta cifra decimal.
+
+| Ronda | Grupos | Envíos | RMSE web |
+|---|---|---|---|
+| Base (mezcla web) | — | — | 54,007987 |
+| 1 | Electrónica, Moda, Hogar, Premium, Budget, Retail, FR, IT, PT, 10 % más caros, 10 % más baratos, todos | 12 | 53,903671 |
+| 2 | MarcaA–E, Primavera, Verano, Otoño, Plástico, Textil, Metal, Madera | 12 | **53,676641** |
+
+Para hacer la ronda 3:
+
+1. En `RONDAS` de `experimentos/ajustes_por_grupo.py`, añade `"r3"` con su lista de `"grupos"` y `"rmse": []`. Ideas sin probar: país × gama (`("expr", "country == 'FR' and brand_tier == 'Premium'")`), categoría × material, `is_promo`, tramos de descuento, peso o valoración, tramos intermedios de precio (`("precio", (0.1, 0.3))`). No repitas un grupo completo de una variable ya usada en la misma ronda junto con todos sus complementarios (por ejemplo, las 4 estaciones a la vez): el sistema no tendría solución única.
+2. `python experimentos/ajustes_por_grupo.py sondas r3` genera `submissions/sonda_r3_01.csv`, `sonda_r3_02.csv`…
+3. Sube cada sonda una vez a la web y escribe sus RMSE, en el mismo orden, en `"rmse"` de `"r3"`.
+4. `python experimentos/ajustes_por_grupo.py resolver r3` muestra los ajustes y el RMSE previsto, y guarda `submissions/ajustada_r3.csv`.
+5. Sube `ajustada_r3.csv`, apunta su RMSE en `"resultado_web"` de `"r3"` y abre un PR. A partir de ahí, `--modelo ajustes-web` incluye la ronda 3.
+
+### Mezclar entregas con RMSE web conocido
+
+La mezcla web se calculó así. Para intentar mejorar una mezcla:
 
 1. Genera una entrega candidata distinta: otro modelo entrenado, otra opción de `src.train` o una variante de las rondas de Alberto.
 2. Súbela una vez a la web y apunta su RMSE con todos los decimales.

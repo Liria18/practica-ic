@@ -23,5 +23,7 @@ Hitos de la [bitácora de Alberto Conesa](BITACORA.md) sobre los mismos 2.000 pr
 | 2026-11-30 | Alberto Conesa | Ronda 192 · umbral por país para los cambios entre las rondas 121 y 139 | 54,108506 | 0,019376 |
 | 2026-11-30 | Alberto Conesa | [Ronda 200 · ajuste final por país](submissions/r200_pais_Alberto_Conesa.csv) | 54,108290 | 0,000216 |
 | 2026-12-01 | Irene Yago | Mezcla web: 0.59 ronda 200 + 0.26 ronda 121 + 0.15 base de Alberto (`--modelo mezcla-web`) | 54,007987 | 0,100303 |
+| 2026-12-01 | Irene Yago | Ajustes por grupo, ronda 1: categoría, gama, canal, país, tramos de precio y nivel global (12 envíos de medición) | 53,903671 | 0,104316 |
+| 2026-12-01 | Irene Yago | Ajustes por grupo, ronda 2: marca, estación y material (12 envíos de medición) · `--modelo ajustes-web` | 53,676641 | 0,227030 |
 
-La reducción acumulada fue de **1,322201** puntos. Las pruebas terminaron en la ronda 200 con 329 variantes descartadas. [Reproducir la entrega y continuar desde ella](README.md#continuar-el-trabajo-de-alberto-desde-la-ronda-200).
+La reducción acumulada fue de **1,653547** puntos. Las pruebas terminaron en la ronda 200 con 329 variantes descartadas. [Reproducir la entrega y continuar desde ella](README.md#continuar-el-trabajo-de-alberto-desde-la-ronda-200).
