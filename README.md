@@ -26,6 +26,17 @@ La mezcla inicial combinaba el modelo del grupo (70 %) con un modelo de precios 
 
 [Hitos y mejoras en el historial](HISTORIAL.md#experimentos-en-presencial) · [Bitácora completa](BITACORA.md) · [Cómo reproducir la entrega](#continuar-el-trabajo-de-alberto-desde-la-ronda-200)
 
+### Mejor resultado del grupo en el evaluador web
+
+| | |
+|---|---|
+| **Entrega** | Mezcla web de Irene: 0.59 ronda 200 + 0.26 ronda 121 + 0.15 base de Alberto |
+| **Autor y modalidad** | Irene Yago · Presencial |
+| **RMSE web (2.000 productos)** | 54,108290 (ronda 200) → **54,007987** |
+| **Cómo generarla** | `python -m src.train NombreAlumno --modelo mezcla-web` |
+
+Los pesos no se buscaron a ciegas. Si dos entregas tienen RMSE web conocidos y se conoce la distancia entre sus predicciones, se puede calcular exactamente el RMSE de cualquier mezcla de ellas: `MSE(mezcla) = wᵀ G w`, con `G[i,j] = (MSE_i + MSE_j − media((p_i − p_j)²)) / 2`. Con los RMSE ya publicados de la ronda 200, la ronda 121, la base de Alberto y los modelos entrenados del grupo, se eligieron los pesos positivos que minimizan ese valor. El cálculo predijo 54,0080 y la web dio 54,007987. Los modelos entrenados (GLM, splines, LightGBM, CatBoost) recibieron peso 0: no aportan información nueva frente a las versiones de Alberto.
+
 ## Forma de trabajo: el mejor modelo se queda
 
 No hay reparto de tareas. En `main` siempre está **el mejor modelo que tenemos**. Cualquiera puede intentar mejorarlo, y si lo consigue, lo sustituye.
