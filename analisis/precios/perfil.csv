@@ -1,0 +1,15 @@
+variable,valores_train,ausentes_train,ausentes_test,mediana_train,mediana_test,distancia_KS_o_TV,test_fuera_de_soporte
+category,6,0,0,,,0.05963,0
+brand,6,0,0,,,0.01512,0
+brand_tier,3,0,0,,,0.00825,0
+material,5,252,58,,,0.04200,0
+season,4,0,0,,,0.01813,0
+channel,2,0,0,,,0.05537,0
+country,4,0,0,,,0.01700,0
+weight_kg,2546,0,0,0.8025,0.818,0.02125,0
+rating,247,0,0,4.1,4.12,0.02463,0
+reviews,530,0,0,67.0,69.0,0.01613,1
+shipping_cost,674,0,0,3.36,3.37,0.01213,0
+margin,460,0,0,0.279,0.279,0.01713,0
+discount,377,0,0,0.165,0.169,0.03638,0
+is_promo,2,0,0,,,0.02212,0
