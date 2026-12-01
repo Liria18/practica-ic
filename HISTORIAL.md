@@ -6,3 +6,20 @@ Cada vez que un modelo sustituye al anterior se añade una fila (la más recient
 |---|---|---|---|---|
 | 2026-11-24 | Jose | Mezcla 0.7 Ridge (log price) + 0.3 LightGBM (log price) | 52.381 | versión base |
 | 2026-11-25 | Grupo | Mezcla 0.85 Splines (log price, smearing por marca) + 0.15 LightGBM (log price) | 52.297 | -0,084 respecto a 52.381 |
+
+## Experimentos en Presencial
+
+Hitos de la [bitácora de Alberto Conesa](BITACORA.md) sobre los mismos 2.000 productos del test. La mejora indica cuánto bajó el RMSE web desde el hito anterior de esta tabla.
+
+| Fecha | Autor | Modelo | RMSE web (Presencial) | Mejora |
+|---|---|---|---|---|
+| 2026-11-30 | Alberto Conesa | Base · mezcla 70 % del modelo del grupo y 30 % de precios extremos | 55,330188 | referencia inicial |
+| 2026-11-30 | Alberto Conesa | Ronda 25 · reputación y descuento en euros | 54,795488 | 0,534700 |
+| 2026-11-30 | Alberto Conesa | Ronda 50 · coste de envío por temporada | 54,537279 | 0,258209 |
+| 2026-11-30 | Alberto Conesa | Ronda 105 · coste de envío relativo y descuento por gama | 54,317329 | 0,219950 |
+| 2026-11-30 | Alberto Conesa | Ronda 150 · precio por peso y reputación por canal y promoción | 54,175875 | 0,141454 |
+| 2026-11-30 | Alberto Conesa | Ronda 172 · refuerzo de los mayores cambios entre dos versiones | 54,127882 | 0,047993 |
+| 2026-11-30 | Alberto Conesa | Ronda 192 · umbral por país para los cambios entre las rondas 121 y 139 | 54,108506 | 0,019376 |
+| 2026-11-30 | Alberto Conesa | [Ronda 200 · ajuste final por país](submissions/r200_pais_Alberto_Conesa.csv) | 54,108290 | 0,000216 |
+
+La reducción acumulada fue de **1,221898** puntos. Las pruebas terminaron en la ronda 200 con 329 variantes descartadas. [Reproducir la entrega y continuar desde ella](README.md#continuar-el-trabajo-de-alberto-desde-la-ronda-200).
