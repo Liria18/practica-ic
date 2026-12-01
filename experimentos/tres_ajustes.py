@@ -10,8 +10,12 @@ from sklearn.model_selection import KFold
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from threadpoolctl import threadpool_limits
 
-from niveles_precio import design
-from referencia_diagnostico import predict, splines, interactions
+if __package__:
+    from .niveles_precio import design
+    from .referencia_diagnostico import predict, splines, interactions
+else:
+    from niveles_precio import design
+    from referencia_diagnostico import predict, splines, interactions
 from src.modelo import build_final_model
 from src.preprocessing import add_features
 

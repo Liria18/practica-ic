@@ -10,7 +10,10 @@ from sklearn.model_selection import KFold
 from sklearn.preprocessing import OneHotEncoder, SplineTransformer
 from threadpoolctl import threadpool_limits
 
-from niveles_precio import design
+if __package__:
+    from .niveles_precio import design
+else:
+    from niveles_precio import design
 
 
 def splines(train, valid):

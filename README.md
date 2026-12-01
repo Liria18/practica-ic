@@ -69,3 +69,24 @@ python -m src.train NombreAlumno
 ```
 
 Genera `submissions/submission_NombreAlumno.csv` con columnas `id,prediction` y 2000 filas, usando el modelo que haya en `main`. Cada alumno entrega la suya, con su informe (`notebooks/informe_final.ipynb` con su nombre) y su vídeo.
+
+
+## Continuar el trabajo de Alberto desde la ronda 200
+
+Desde una copia del repositorio con las dependencias instaladas, este comando reconstruye la entrega histórica para los 2.000 productos de la práctica:
+
+```powershell
+python -m src.train Equipo --modelo ronda200
+```
+
+El resultado queda en `submissions/submission_Equipo.csv`. El comando calcula el último ajuste con los puntos intermedios de las rondas 121, 139 y 198. El CSV de la ronda 200 se conserva como referencia para verificar el resultado. La puntuación de **54,108290** se midió en la web en modalidad Presencial después de seleccionar variantes con ese evaluador.
+
+Para continuar desde esas predicciones, usad el archivo generado como base y guardad las variantes con otro nombre. Por ejemplo, el generador histórico también admite directamente el identificador de la referencia publicada:
+
+```powershell
+python experimentos/refuerzo_por_grupo.py . r200_pais r121_reputacion r139_kilo ensayo:country:.98:.10
+```
+
+Este ejemplo escribe `submissions/ensayo_Alberto_Conesa.csv`. Para estudiar la parte entrenable de Alberto desde los datos originales, ejecutad `python -m src.train EquipoBase --modelo alberto-base`. Esta opción ajusta la mezcla con CatBoost, splines y LightGBM sobre `train.csv` y genera predicciones sin leer entregas anteriores. Su RMSE histórico en validación cruzada es **52,349**. El modo predeterminado `grupo` sigue usando el modelo de `src.modelo`, evaluado con `python -m src.evaluar` (**52,297** en CV).
+
+[Bitácora de las 200 rondas](BITACORA.md)
