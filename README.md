@@ -86,9 +86,11 @@ Genera `submissions/submission_NombreAlumno.csv` con columnas `id,prediction` y 
 
 ## Continuar el trabajo de Alberto desde la ronda 200
 
-Desde una copia del repositorio con las dependencias instaladas, este comando reconstruye la entrega histórica para los 2.000 productos de la práctica:
+Desde la raíz de tu copia del repositorio, con las dependencias instaladas, actualiza la rama principal y reconstruye la entrega de los 2.000 productos:
 
 ```powershell
+git switch main
+git pull --ff-only origin main
 python -m src.train Equipo --modelo ronda200
 ```
 
