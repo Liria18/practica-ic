@@ -27,7 +27,6 @@ NUEVAS_NUMERICAS = [
     "log_shipping",
     "log_factor_descuento",
     "log_factor_margen",
-    "verano_promo",
 ]
 
 
@@ -70,13 +69,14 @@ def split_xy(train: pd.DataFrame):
     return X, y
 
 
-def build_preprocessor(escalar: bool = True, onehot: bool = True) -> ColumnTransformer:
+def build_preprocessor(escalar: bool = True, onehot: bool = True, extra_numericas=()) -> ColumnTransformer:
     """Construye el ColumnTransformer.
 
     escalar=True  -> StandardScaler en numéricas (necesario para modelos lineales).
     onehot=True   -> One-hot en categóricas; si es False usa OrdinalEncoder (árboles).
+    extra_numericas -> columnas numéricas adicionales (p. ej. ["verano_promo"]).
     """
-    numericas = NUMERIC + NUEVAS_NUMERICAS
+    numericas = NUMERIC + NUEVAS_NUMERICAS + list(extra_numericas)
     pasos_num = [("imputer", SimpleImputer(strategy="median"))]
     if escalar:
         pasos_num.append(("scaler", StandardScaler()))

@@ -111,7 +111,7 @@ def ridge_log(alpha=1.0):
     return LogTargetRegressor(Pipeline([("prep", build_preprocessor()), ("model", Ridge(alpha=alpha))]))
 
 
-def lgbm_log(**params):
+def lgbm_log(extra_numericas=(), **params):
     """LightGBM sobre log(price). Los árboles no necesitan escalado ni one-hot."""
     base = dict(
         n_estimators=800, learning_rate=0.02, num_leaves=7, min_child_samples=40,
@@ -120,7 +120,8 @@ def lgbm_log(**params):
     )
     base.update(params)
     return LogTargetRegressor(
-        Pipeline([("prep", build_preprocessor(escalar=False, onehot=False)), ("model", LGBMRegressor(**base))])
+        Pipeline([("prep", build_preprocessor(escalar=False, onehot=False, extra_numericas=extra_numericas)),
+                  ("model", LGBMRegressor(**base))])
     )
 
 
@@ -199,7 +200,7 @@ def gamma_splines(alpha=1.1e-3, n_knots=7, numericas=None):
 
 def lgbm_log_smearing_variable(**params):
     """LightGBM sobre log(price) con factor de smearing que depende del producto."""
-    return LogTargetSmearingVariable(lgbm_log(**params).regressor)
+    return LogTargetSmearingVariable(lgbm_log(extra_numericas=("verano_promo",), **params).regressor)
 
 
 def get_models() -> dict:
