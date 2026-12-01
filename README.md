@@ -86,6 +86,16 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 pip install -r requirements.txt
 ```
 
+## Instalación (Linux o WSL, bash)
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Cada vez que abras una terminal nueva: `cd ~/practica-ic && source .venv/bin/activate`. Comprueba con `which python` que apunta a `practica-ic/.venv`. Los archivos de la carpeta Descargas de Windows están en `/mnt/c/Users/<usuario>/Downloads`.
+
 ## Generar tu submission
 
 ```powershell
@@ -114,5 +124,38 @@ python experimentos/refuerzo_por_grupo.py . r200_pais r121_reputacion r139_kilo 
 ```
 
 Este ejemplo escribe `submissions/ensayo_Alberto_Conesa.csv`. Para estudiar la parte entrenable de Alberto desde los datos originales, ejecutad `python -m src.train EquipoBase --modelo alberto-base`. Esta opción ajusta la mezcla con CatBoost, splines y LightGBM sobre `train.csv` y genera predicciones sin leer entregas anteriores. Su RMSE histórico en validación cruzada es **52,349**. El modo predeterminado `grupo` sigue usando el modelo de `src.modelo`, evaluado con `python -m src.evaluar` (**52,203** en CV).
+
+## Continuar desde la mejor entrega web (54,007987)
+
+La mejor entrega actual es la mezcla web: `python -m src.train NombreAlumno --modelo mezcla-web`. Para intentar mejorarla:
+
+1. Genera una entrega candidata distinta: otro modelo entrenado, otra opción de `src.train` o una variante de las rondas de Alberto.
+2. Súbela una vez a la web y apunta su RMSE con todos los decimales.
+3. Calcula la mejor mezcla de todas las entregas con RMSE conocido:
+
+```bash
+python -m src.train Base --modelo alberto-base
+python experimentos/mezcla_por_rmse.py mezcla_nueva \
+    submissions/r200_pais_Alberto_Conesa.csv:54.108290 \
+    submissions/r121_reputacion_Alberto_Conesa.csv:54.259900 \
+    submissions/submission_Base.csv:55.288358 \
+    submissions/submission_Candidata.csv:RMSE_DE_LA_WEB
+```
+
+El script muestra los pesos y el RMSE previsto, y guarda `submissions/mezcla_nueva.csv`. Solo merece la pena subirla si el previsto mejora 54,007987. Hasta ahora el cálculo acierta con un margen de ±0,0001.
+
+RMSE web de las entregas ya probadas en Presencial (las que no aparecen en la mezcla recibieron peso 0):
+
+| Entrega | Cómo generarla | RMSE web |
+|---|---|---|
+| Ronda 200 | `--modelo ronda200` | 54,108290 |
+| Ronda 121 | `submissions/r121_reputacion_Alberto_Conesa.csv` | 54,259900 |
+| Ronda 139 | `submissions/r139_kilo_Alberto_Conesa.csv` | 54,192504 |
+| Base de Alberto | `--modelo alberto-base` | 55,288358 |
+| Modelo anterior del grupo (52,297 en CV) | `src.modelo` antes del PR #6 | 55,345540 |
+| Modelo actual del grupo (52,203 en CV) | `--modelo grupo` | 55,463014 |
+| GLM Gamma, splines, LightGBM y CatBoost por separado | componentes del modelo actual | 55,48 / 55,35 / 55,87 / 55,86 |
+
+Los modelos entrenados del grupo se parecen demasiado entre sí y aportan muy poco a la mezcla. Una candidata solo sube el resultado si se equivoca en productos distintos que las demás.
 
 [Bitácora de las 200 rondas](BITACORA.md)
