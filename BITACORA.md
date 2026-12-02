@@ -584,3 +584,7 @@ Siguiente paso: ronda 3 con grupos aún no usados (país × gama, categoría × 
 ### Próximas entradas
 
 Registrar por fecha y autor la versión de partida, el cambio probado, el nombre del CSV, el RMSE publicado en Presencial y la decisión de conservar o descartar la variante. Mantener la última mejor versión como referencia en la siguiente ronda.
+
+## 2 de diciembre de 2026 · objetivo RMSE inferior a 40
+
+La nueva serie de Alberto parte de la entrega de Irene de 53,676641 en Presencial (`--modelo ajustes-web`, main fb60764). Ronda 201: tres transferencias de correcciones históricas sobre esa base empeoraron. Tres descartes en la nueva serie, 332 acumulados de Alberto.
