@@ -664,3 +664,9 @@ Hito de la ronda 268 (Presencial, Alberto Conesa): 53.456164, una bajada acumula
     python experimentos/bosque_descuento_pais.py r265_desc descuento_euros r266_cruce:2:.04:cruce
     python experimentos/bosque_descuento_pais.py r266_cruce descuento_euros r267_uno:1:.08:cruce
     python experimentos/bosque_descuento_pais.py r267_uno descuento_euros r268_dos:2:.08:cruce
+
+Hito de la ronda 280 (Alberto Conesa, Presencial). RMSE 53.352596, mejora de 0.103568 desde el hito 268. Desde r272_cuatro (53.451931), se aplicaron tres correcciones por país y promoción. Se entrenaron 80 árboles secuenciales por grupo sobre errores relativos de entrenamiento fuera de muestra, con profundidad 3 y tasa de aprendizaje 0.04. La web seleccionó la profundidad y la intensidad. Referencias intermedias 53.425573 y 53.393500. Para continuar directamente, usar submissions/r280_30_Alberto_Conesa.csv. Para reproducir las tres correcciones desde la raíz:
+
+    python experimentos/boost_promocion.py r272_cuatro descuento_euros r278_tres:3:.08:is_promo
+    python experimentos/boost_promocion.py r278_tres descuento_euros r279_tres:3:.12:is_promo
+    python experimentos/boost_promocion.py r279_tres descuento_euros r280_30:3:.30:is_promo
