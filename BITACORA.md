@@ -670,3 +670,11 @@ Hito de la ronda 280 (Alberto Conesa, Presencial). RMSE 53.352596, mejora de 0.1
     python experimentos/boost_promocion.py r272_cuatro descuento_euros r278_tres:3:.08:is_promo
     python experimentos/boost_promocion.py r278_tres descuento_euros r279_tres:3:.12:is_promo
     python experimentos/boost_promocion.py r279_tres descuento_euros r280_30:3:.30:is_promo
+
+Hito de la ronda 307 (Presencial, Alberto Conesa). RMSE 53.236830, una bajada acumulada de 0.115766 desde el hito 280. Desde r304_gama (53.263899), las tres ganadoras ajustaron cada combinación de gama de marca y promoción con los errores de entrenamiento fuera de muestra. Dividir además por país o canal empeoró el resultado en la ronda 305. Referencias intermedias 53.256708 y 53.237372. La web seleccionó las intensidades. Para continuar, usar submissions/r307_gama_Alberto_Conesa.csv. Para reproducir las tres correcciones desde la raíz:
+
+    python experimentos/calibracion_rondas.py . r304_gama brand_tier+is_promo 0.30 r305_gama
+    python experimentos/calibracion_rondas.py . r305_gama brand_tier+is_promo 1.50 r306_alto
+    python experimentos/calibracion_rondas.py . r306_alto brand_tier+is_promo 0.30 r307_gama
+
+Descartes acumulados: 521. El descarte 520 fue r307_marca, que dio 53.241964 frente a 53.237372 en su punto de partida.
