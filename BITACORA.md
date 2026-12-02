@@ -594,3 +594,5 @@ Ronda 202. Tres ajustes entrenados con errores fuera de muestra (reputación, ma
 Ronda 203. El control generado con `--modelo ajustes-web` reprodujo 53,676641 en la web. Desde esa entrega, `r203_neto` obtuvo **53,675185** al combinar precio por peso y factor de margen y descuento por canal y promoción, cola baja al percentil 99,9 y peso adicional 40. Mejora de 0,001456. Una variante empeoró. Siete descartes en la nueva serie, 336 acumulados de Alberto. El control no cuenta como variante.
 
 Ronda 204. Desde r203_neto, r204_neto reforzó el precio por peso y margen_neto por segmento de venta, percentil 99,9 de cola baja y peso adicional 70. RMSE oficial 53,674365. Dos descartes, 338 acumulados.
+
+Ronda 205. Desde r204_neto, r205_cola combinó diferencia_cola y margen_neto por segmento de venta, percentil 99,9 de cola baja y peso 30. RMSE oficial 53,673574. Dos descartes, 340 acumulados. Descarte 340: r205_coste sustituyó diferencia_cola por coste_estimado y obtuvo 53,674480, un aumento de 0,000115 frente a r204_neto.
