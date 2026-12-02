@@ -658,3 +658,9 @@ Ronda 234. Desde r233_precio (53.627548), con precio estimado por kilo, margen, 
 Ronda 235. Desde r234_450 (53.621504), con las mismas tres variables y coeficiente adicional 0.22, 250 vecinos dieron 53.619342, 350 dieron 53.619510 y 450 dieron 53.618386. Ganadora r235_450. Descartes acumulados de Alberto: 388.
 
 Ronda 236. Desde r235_450 (53.618386), con 450 vecinos y coeficiente adicional 0.16, usar precio estimado por kilo, (1 - descuento)/(1 - margen) y reseñas dio 53.611440. Las variantes con flete relativo o reputación empeoraron la referencia. Ganadora r236_margen. Descartes acumulados de Alberto: 390.
+
+Hito de la ronda 268 (Presencial, Alberto Conesa): 53.456164, una bajada acumulada de 0.155276 desde el hito r236_margen (53.611440). Partiendo de r265_desc (53.501058), el bosque de 96 árboles agrupa por país y por descuento por encima o por debajo de la mediana de entrenamiento. Usa precio estimado por kilo, margen neto, reseñas, margen en euros y descuento en euros. Las correcciones se aprenden con errores relativos de entrenamiento fuera de muestra recortados a los percentiles 5 y 95. La selección de variantes usa el RMSE de la web. Para continuar directamente, usar submissions/r268_dos_Alberto_Conesa.csv. Para reproducir las tres correcciones desde la raíz con las dependencias del proyecto disponibles, ejecutar:
+
+    python experimentos/bosque_descuento_pais.py r265_desc descuento_euros r266_cruce:2:.04:cruce
+    python experimentos/bosque_descuento_pais.py r266_cruce descuento_euros r267_uno:1:.08:cruce
+    python experimentos/bosque_descuento_pais.py r267_uno descuento_euros r268_dos:2:.08:cruce
