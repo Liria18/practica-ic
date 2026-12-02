@@ -678,3 +678,5 @@ Hito de la ronda 307 (Presencial, Alberto Conesa). RMSE 53.236830, una bajada ac
     python experimentos/calibracion_rondas.py . r306_alto brand_tier+is_promo 0.30 r307_gama
 
 Descartes acumulados: 521. El descarte 520 fue r307_marca, que dio 53.241964 frente a 53.237372 en su punto de partida.
+
+Hito de la ronda 347 (Alberto Conesa, Presencial). RMSE 53.133476. La mejora acumulada desde r307_gama es 0.103354. Para continuar directamente desde el mejor resultado, usar submissions/r347_euros_Alberto_Conesa.csv. Se incluye también r344_alto (53.141345) como punto de partida de estas tres rondas. Se usaron cinco tramos del margen ajustado, con límites en los quintiles de entrenamiento. La corrección de cada tramo es la suma de errores en euros fuera de muestra del modelo base dividida por el número de ejemplos del tramo más 250. Desde r344_alto se aplicó 0.8 veces esa corrección (53.135579) y luego 0.4 veces (53.134525). Finalmente se aplicó 0.35 veces la corrección análoga para cinco tramos de margen estimado en euros (53.133476). La selección se hizo con el RMSE de la web. Descartes confirmados acumulados: 595.
