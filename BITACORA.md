@@ -618,3 +618,5 @@ Ronda 214. Desde r213_p98, cambios relativos de r148_extremo a r163_amplio, perc
 Ronda 215. Desde r214_pais, cambios relativos de r148_extremo a r163_amplio. Por país, r215_pais al percentil 98 con peso adicional 2,5 obtuvo 53,659544 y r215_p975 al 97,5 con peso 1 obtuvo 53,659871. Una variante empeoró. Descartes acumulados de Alberto: 352.
 
 Ronda 216. Desde r215_pais, tres intervalos históricos con el mismo peso y percentil por país empeoraron. Descartes acumulados de Alberto: 355.
+
+Ronda 217. Desde r215_pais, tres agrupaciones del cambio entre r148_extremo y r163_amplio empeoraron. Descartes acumulados de Alberto: 358.
