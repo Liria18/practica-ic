@@ -600,3 +600,5 @@ Ronda 205. Desde r204_neto, r205_cola combinó diferencia_cola y margen_neto por
 Ronda 206. Desde r205_cola, con diferencia_cola y margen_neto por segmento de venta, r206_refuerzo al percentil 99,9 de cola baja y peso adicional 70 obtuvo 53,673380. r206_amplio al 99,8 con peso 45 alcanzó **53,672142**. Un descarte, 341 acumulados de Alberto.
 
 Ronda 207. Tres umbrales de corrección sobre r206_amplio empeoraron. Se conserva 53,672142. Descartes acumulados de Alberto: 344.
+
+Ronda 208. Tres agrupaciones alternativas para diferencia_cola y margen_neto sobre r206_amplio empeoraron. Descartes acumulados de Alberto: 347.
