@@ -624,3 +624,5 @@ Ronda 217. Desde r215_pais, tres agrupaciones del cambio entre r148_extremo y r1
 Ronda 218. Desde r215_pais se reforzó el exceso del cambio entre r203_neto y r211_p98 con tres agrupaciones. Ninguna superó la referencia. Descarte 360: r218_pais aplicó el percentil 90 por país con peso 0,5 y obtuvo 53,662393, un aumento de 0,002849 frente a 53,659544. Descartes acumulados de Alberto: 361.
 
 Ronda 219. Desde r215_pais se probaron tres modelos de vecinos con residuos relativos de entrenamiento fuera de muestra. Ninguno superó la referencia. Descartes acumulados de Alberto: 364.
+
+Ronda 220. Desde r215_pais, r220_envio usa los 500 vecinos más cercanos en flete unitario, margen y valoración, con peso 0,08 para el residuo relativo centrado. Obtuvo 53,658662. Dos descartes, 366 acumulados de Alberto.
