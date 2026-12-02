@@ -602,3 +602,5 @@ Ronda 206. Desde r205_cola, con diferencia_cola y margen_neto por segmento de ve
 Ronda 207. Tres umbrales de corrección sobre r206_amplio empeoraron. Se conserva 53,672142. Descartes acumulados de Alberto: 344.
 
 Ronda 208. Tres agrupaciones alternativas para diferencia_cola y margen_neto sobre r206_amplio empeoraron. Descartes acumulados de Alberto: 347.
+
+Ronda 209. Desde r206_amplio se reforzó el exceso de los cambios relativos de r121_reputacion a r139_kilo. r209_pais por país (percentil 98, peso 0,75) alcanzó **53,670075**. r209_categoria por categoría (percentil 95, peso 0,5) obtuvo 53,670994 y r209_gama por gama (percentil 98, peso 0,75) obtuvo 53,670357. Las tres mejoraron. Descartes acumulados de Alberto: 347.
