@@ -648,3 +648,5 @@ Ronda 229. Desde r228_base (53.640733), con peso físico, margen, reseñas y coe
 Ronda 230. Desde r229_550 (53.637209), con las mismas tres variables y coeficiente adicional 0.18, 550 vecinos alcanzaron 53.633887. Con 800 y 1100 vecinos empeoró el RMSE respecto a la referencia. Ganadora r230_550. Descartes acumulados de Alberto: 382.
 
 Ronda 231. Tres formas de incorporar el descuento con 550 vecinos y coeficiente 0.12 empeoraron la referencia r230_550. Descartes acumulados de Alberto: 385.
+
+Ronda 232. Desde r230_550 (53.633887), con peso físico, margen, reseñas y coeficiente adicional 0.16, 450 vecinos dieron 53.631748 y 550 dieron 53.632914. Con 650 empeoró la referencia. Ganadora r232_450. Descartes acumulados de Alberto: 386.
