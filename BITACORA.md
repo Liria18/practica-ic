@@ -654,3 +654,5 @@ Ronda 232. Desde r230_550 (53.633887), con peso físico, margen, reseñas y coef
 Ronda 233. Desde r232_450 (53.631748), 450 vecinos y coeficiente 0.09, sustituir el peso por el logaritmo del precio estimado por kilo, manteniendo margen y reseñas, alcanzó 53.627548. Las dos alternativas con margen en euros y coste estimado empeoraron la referencia. Ganadora r233_precio. Descartes acumulados de Alberto: 388.
 
 Ronda 234. Desde r233_precio (53.627548), con precio estimado por kilo, margen, reseñas y coeficiente adicional 0.18, 250 vecinos dieron 53.621832, 450 dieron 53.621504 y 650 dieron 53.624310. Ganadora r234_450. Descartes acumulados de Alberto: 388.
+
+Ronda 235. Desde r234_450 (53.621504), con las mismas tres variables y coeficiente adicional 0.22, 250 vecinos dieron 53.619342, 350 dieron 53.619510 y 450 dieron 53.618386. Ganadora r235_450. Descartes acumulados de Alberto: 388.
