@@ -614,3 +614,5 @@ Ronda 212. Desde r211_p98, r212_tardio reforzó el exceso del cambio de r148_ext
 Ronda 213. Desde r212_tardio se reforzó el cambio de r148_extremo a r163_amplio por país con peso adicional 2. r213_p97 obtuvo 53,661819 y r213_p98 logró 53,661689. Una variante empeoró. Descartes acumulados de Alberto: 351.
 
 Ronda 214. Desde r213_p98, cambios relativos de r148_extremo a r163_amplio, percentil 98 y peso adicional 2. r214_pais obtuvo 53,660126, r214_canal 53,661060 y r214_gama 53,660690. Las tres mejoraron. Descartes acumulados de Alberto: 351.
+
+Ronda 215. Desde r214_pais, cambios relativos de r148_extremo a r163_amplio. Por país, r215_pais al percentil 98 con peso adicional 2,5 obtuvo 53,659544 y r215_p975 al 97,5 con peso 1 obtuvo 53,659871. Una variante empeoró. Descartes acumulados de Alberto: 352.
