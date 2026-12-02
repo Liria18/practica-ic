@@ -626,3 +626,5 @@ Ronda 218. Desde r215_pais se reforzó el exceso del cambio entre r203_neto y r2
 Ronda 219. Desde r215_pais se probaron tres modelos de vecinos con residuos relativos de entrenamiento fuera de muestra. Ninguno superó la referencia. Descartes acumulados de Alberto: 364.
 
 Ronda 220. Desde r215_pais, r220_envio usa los 500 vecinos más cercanos en flete unitario, margen y valoración, con peso 0,08 para el residuo relativo centrado. Obtuvo 53,658662. Dos descartes, 366 acumulados de Alberto.
+
+Ronda 221. Desde r220_envio se compararon 350, 500 y 750 vecinos usando flete unitario, margen y valoración, con peso adicional 0,06. r221_500 consiguió 53,658234. Dos descartes, 368 acumulados de Alberto.
