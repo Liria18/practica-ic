@@ -642,3 +642,5 @@ Ronda 226. Tres variantes con peso adicional 0.25 y 100, 200 o 300 vecinos empeo
 Ronda 227. Desde r225_200 (53.644025), con 350 vecinos, peso adicional 0.06, margen y reseñas, el peso físico del producto dio 53.642334. El descuento y el coste de envío empeoraron la referencia. Ganadora r227_peso. Descartes acumulados de Alberto: 378.
 
 Ronda 228. Desde r227_peso (53.642334), con 350 vecinos y peso 0.08, peso físico, margen y reseñas dieron 53.640733. Añadir flete_unitario dio 53.641574. Añadir rating empeoró la referencia. Ganadora r228_base. Descartes acumulados de Alberto: 379.
+
+Ronda 229. Desde r228_base (53.640733), con peso físico, margen, reseñas y coeficiente adicional 0.12, 350 vecinos dieron 53.639734 y 550 dieron 53.637209. Descarte 380: r229_150 usó 150 vecinos y dio 53.659497, empeorando en 0.018764. Ganadora r229_550. Descartes acumulados de Alberto: 380.
