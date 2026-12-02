@@ -656,3 +656,5 @@ Ronda 233. Desde r232_450 (53.631748), 450 vecinos y coeficiente 0.09, sustituir
 Ronda 234. Desde r233_precio (53.627548), con precio estimado por kilo, margen, reseñas y coeficiente adicional 0.18, 250 vecinos dieron 53.621832, 450 dieron 53.621504 y 650 dieron 53.624310. Ganadora r234_450. Descartes acumulados de Alberto: 388.
 
 Ronda 235. Desde r234_450 (53.621504), con las mismas tres variables y coeficiente adicional 0.22, 250 vecinos dieron 53.619342, 350 dieron 53.619510 y 450 dieron 53.618386. Ganadora r235_450. Descartes acumulados de Alberto: 388.
+
+Ronda 236. Desde r235_450 (53.618386), con 450 vecinos y coeficiente adicional 0.16, usar precio estimado por kilo, (1 - descuento)/(1 - margen) y reseñas dio 53.611440. Las variantes con flete relativo o reputación empeoraron la referencia. Ganadora r236_margen. Descartes acumulados de Alberto: 390.
