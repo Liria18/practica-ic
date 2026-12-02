@@ -608,3 +608,5 @@ Ronda 209. Desde r206_amplio se reforzó el exceso de los cambios relativos de r
 Ronda 210. Desde r209_pais, cambios relativos de r121_reputacion a r139_kilo, percentil 98 y peso adicional 1,75. r210_pais obtuvo 53,666849, r210_gama 53,667344 y r210_categoria 53,669825. Las tres mejoraron. Descartes acumulados de Alberto: 347.
 
 Ronda 211. Desde r210_pais, mismo intervalo y peso adicional 1,75 por país. r211_p97 obtuvo 53,666796 y r211_p98 obtuvo 53,665862. Una variante empeoró. Descartes acumulados de Alberto: 348.
+
+Ronda 212. Desde r211_p98, r212_tardio reforzó el exceso del cambio de r148_extremo a r163_amplio por país, percentil 98 y peso adicional 1. Obtuvo 53,664227. Dos variantes empeoraron. Descartes acumulados de Alberto: 350.
