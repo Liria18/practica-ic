@@ -588,3 +588,5 @@ Registrar por fecha y autor la versión de partida, el cambio probado, el nombre
 ## 2 de diciembre de 2026 · objetivo RMSE inferior a 40
 
 La nueva serie de Alberto parte de la entrega de Irene de 53,676641 en Presencial (`--modelo ajustes-web`, main fb60764). Ronda 201: tres transferencias de correcciones históricas sobre esa base empeoraron. Tres descartes en la nueva serie, 332 acumulados de Alberto.
+
+Ronda 202. Tres ajustes entrenados con errores fuera de muestra (reputación, margen o descuento) no superaron la base de Irene. Seis descartes en la nueva serie, 335 acumulados.
