@@ -590,3 +590,5 @@ Registrar por fecha y autor la versión de partida, el cambio probado, el nombre
 La nueva serie de Alberto parte de la entrega de Irene de 53,676641 en Presencial (`--modelo ajustes-web`, main fb60764). Ronda 201: tres transferencias de correcciones históricas sobre esa base empeoraron. Tres descartes en la nueva serie, 332 acumulados de Alberto.
 
 Ronda 202. Tres ajustes entrenados con errores fuera de muestra (reputación, margen o descuento) no superaron la base de Irene. Seis descartes en la nueva serie, 335 acumulados.
+
+Ronda 203. El control generado con `--modelo ajustes-web` reprodujo 53,676641 en la web. Desde esa entrega, `r203_neto` obtuvo **53,675185** al combinar precio por peso y factor de margen y descuento por canal y promoción, cola baja al percentil 99,9 y peso adicional 40. Mejora de 0,001456. Una variante empeoró. Siete descartes en la nueva serie, 336 acumulados de Alberto. El control no cuenta como variante.
