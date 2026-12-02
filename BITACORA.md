@@ -640,3 +640,5 @@ Ronda 225. Desde r224_350 (53.650449), con flete_unitario, margin y reviews y pe
 Ronda 226. Tres variantes con peso adicional 0.25 y 100, 200 o 300 vecinos empeoraron la referencia. Se mantiene r225_200. Descartes acumulados de Alberto: 376.
 
 Ronda 227. Desde r225_200 (53.644025), con 350 vecinos, peso adicional 0.06, margen y reseñas, el peso físico del producto dio 53.642334. El descuento y el coste de envío empeoraron la referencia. Ganadora r227_peso. Descartes acumulados de Alberto: 378.
+
+Ronda 228. Desde r227_peso (53.642334), con 350 vecinos y peso 0.08, peso físico, margen y reseñas dieron 53.640733. Añadir flete_unitario dio 53.641574. Añadir rating empeoró la referencia. Ganadora r228_base. Descartes acumulados de Alberto: 379.
