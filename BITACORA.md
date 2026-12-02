@@ -632,3 +632,5 @@ Ronda 221. Desde r220_envio se compararon 350, 500 y 750 vecinos usando flete un
 Ronda 222. Desde r221_500 se compararon tres medidas de envío junto a margen y valoración, con 500 vecinos y peso adicional 0,06. r222_unitario obtuvo 53,658008. Dos descartes, 370 acumulados de Alberto.
 
 Ronda 223. Desde r222_unitario se usaron 500 vecinos y peso 0,05. r223_reviews, con flete unitario, margen y número de reseñas, obtuvo 53,655915. Dos descartes, 372 acumulados de Alberto.
+
+Ronda 224. Desde r223_reviews, con flete unitario, margen y número de reseñas y peso adicional 0,12, r224_350 obtuvo 53,650449 y r224_500 obtuvo 53,651667. Un descarte, 373 acumulados de Alberto.
