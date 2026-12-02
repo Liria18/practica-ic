@@ -636,3 +636,5 @@ Ronda 223. Desde r222_unitario se usaron 500 vecinos y peso 0,05. r223_reviews, 
 Ronda 224. Desde r223_reviews, con flete unitario, margen y número de reseñas y peso adicional 0,12, r224_350 obtuvo 53,650449 y r224_500 obtuvo 53,651667. Un descarte, 373 acumulados de Alberto.
 
 Ronda 225. Desde r224_350 (53.650449), con flete_unitario, margin y reviews y peso 0.18, 200 vecinos dieron 53.644025, 350 dieron 53.645716 y 450 dieron 53.646915 en Presencial. Se conserva r225_200. Descartes acumulados de Alberto: 373.
+
+Ronda 226. Tres variantes con peso adicional 0.25 y 100, 200 o 300 vecinos empeoraron la referencia. Se mantiene r225_200. Descartes acumulados de Alberto: 376.
