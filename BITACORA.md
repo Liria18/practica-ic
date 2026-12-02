@@ -596,3 +596,5 @@ Ronda 203. El control generado con `--modelo ajustes-web` reprodujo 53,676641 en
 Ronda 204. Desde r203_neto, r204_neto reforzó el precio por peso y margen_neto por segmento de venta, percentil 99,9 de cola baja y peso adicional 70. RMSE oficial 53,674365. Dos descartes, 338 acumulados.
 
 Ronda 205. Desde r204_neto, r205_cola combinó diferencia_cola y margen_neto por segmento de venta, percentil 99,9 de cola baja y peso 30. RMSE oficial 53,673574. Dos descartes, 340 acumulados. Descarte 340: r205_coste sustituyó diferencia_cola por coste_estimado y obtuvo 53,674480, un aumento de 0,000115 frente a r204_neto.
+
+Ronda 206. Desde r205_cola, con diferencia_cola y margen_neto por segmento de venta, r206_refuerzo al percentil 99,9 de cola baja y peso adicional 70 obtuvo 53,673380. r206_amplio al 99,8 con peso 45 alcanzó **53,672142**. Un descarte, 341 acumulados de Alberto.
