@@ -52,7 +52,7 @@ def build_final_model():
     return MezclaPonderada(
         modelos=[
             spline_log(**PARAMS_SPLINES),
-            gamma_splines(**PARAMS_GLM),
+            gamma_splines(**PARAMS_GLM).set_params(model__tol=0.012),
             PromedioRegressor([lgbm_log_smearing_variable(**MEJORES_PARAMS_LGBM, random_state=s) for s in SEMILLAS_LGBM]),
         ],
         pesos=PESOS,
