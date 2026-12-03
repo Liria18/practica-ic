@@ -40,7 +40,7 @@ PARAMS_GLM = dict(alpha=0.085, n_knots=25, numericas=NUMERICAS_GLM)
 
 # --- LightGBM (Optuna, CV repetida) ---
 MEJORES_PARAMS_LGBM = dict(
-    n_estimators=550, learning_rate=0.0542, num_leaves=4, min_child_samples=20,
+    n_estimators=900, learning_rate=0.0542, num_leaves=4, min_child_samples=200,
     colsample_bytree=0.7785, subsample=0.8053, reg_lambda=2.0323,
 )
 SEMILLAS_LGBM = [0, 1, 2, 3, 4]
