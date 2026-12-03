@@ -36,7 +36,7 @@ NUMERICAS_GLM = [
     "log_weight", "log_reviews", "tier_num", "factor_descuento", "log_shipping",
     "log_factor_descuento", "log_factor_margen", "verano_promo",
 ]
-PARAMS_GLM = dict(alpha=0.01, n_knots=3, numericas=NUMERICAS_GLM)
+PARAMS_GLM = dict(alpha=0.085, n_knots=3, numericas=NUMERICAS_GLM)
 
 # --- LightGBM (Optuna, CV repetida) ---
 MEJORES_PARAMS_LGBM = dict(
