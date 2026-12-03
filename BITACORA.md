@@ -720,3 +720,5 @@ Hito de la ronda 488 (Alberto Conesa, Presencial). El RMSE bajó de 27.030985 a 
 Descarte 740 (ronda 495, Alberto Conesa, Presencial). Sobre r494_combinada se aplicó por país y canal el 20 % del error relativo medio de entrenamiento fuera de pliegue, suavizado con 100 observaciones y convertido a unidades de precio. La web dio 26.698637 frente a 26.697927 de la base, un empeoramiento de 0.000710. Tras la ronda hay 741 descartes confirmados.
 
 Descarte 760 (ronda 509, Alberto Conesa, Presencial). Sobre r507_mitad se aplicó el 150 % del cambio de pesos por gama introducido en r508_gama. La web dio 26.699801 frente al 26.695080 de r508_gama, un aumento de 0.004721. Reducir ese cambio al 50 % dio 26.693592, la mejor entrega de la ronda.
+
+Descarte 780 (ronda 535, Alberto Conesa, Presencial). Sobre r534_conjunta se ajustó por gama de marca el coeficiente de la diferencia entre el modelo de precios extremos y el spline. El ajuste se estimó con residuos de entrenamiento fuera de pliegue y se aplicó al 20 %. La web dio 26.683130 frente a 26.682840, un empeoramiento de 0.000290. La variante por material dio 26.680561.
