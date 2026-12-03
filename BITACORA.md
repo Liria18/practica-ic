@@ -730,3 +730,5 @@ Descarte 820 (ronda 570, Alberto Conesa, Presencial). Sobre r569_pais se exigió
 Descarte 840 (ronda 582, Alberto Conesa, Presencial). La base r581_categoria daba el mismo peso total a cada categoría al estimar la corrección promocional. Igualar además la proporción de promociones entre los países de cada categoría llevó el RMSE oficial de 26.659944 a 26.660050, un empeoramiento de 0.000106. Al igualar por canal se obtuvo 26.659984 (descarte 841).
 
 Descarte 860 (ronda 596, Alberto Conesa, Presencial). La entrega r594_cuarenta usaba el percentil 75 del descuento de entrenamiento como umbral y aplicaba el 40 % de la corrección. Bajar el umbral al percentil 65 llevó el RMSE oficial de 26.657224 a 26.660308. Subirlo al percentil 85 en la misma ronda dio 26.656017.
+
+Descarte 880 (ronda 629, Alberto Conesa, Presencial). Sobre r628_categoria se aumentó del 25 % al 50 % el ajuste por categoría para descuentos altos, manteniendo el resto de las predicciones de partida. El RMSE oficial pasó de 26.623692 a 26.623965, un empeoramiento de 0.000273. Al 100 % se obtuvo 26.625884 (descarte 881).
