@@ -28,7 +28,7 @@ DESCRIPCION = "Mezcla 0.30 Splines log + 0.45 GLM Gamma splines + 0.25 LightGBM 
 AUTOR = "Irene"
 
 # --- Splines (modelo anterior del grupo) ---
-PARAMS_SPLINES = dict(n_knots=3, alpha=0.3, smearing="brand")
+PARAMS_SPLINES = dict(n_knots=3, alpha=0.0001, smearing="brand")
 
 # --- GLM Gamma (Optuna, CV repetida) ---
 NUMERICAS_GLM = [
