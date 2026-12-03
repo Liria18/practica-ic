@@ -728,3 +728,5 @@ Descarte 800 (ronda 554, Alberto Conesa, Presencial). El evaluador publicó un r
 Descarte 820 (ronda 570, Alberto Conesa, Presencial). Sobre r569_pais se exigió que la dirección del error estacional se repitiera en al menos seis de ocho repartos del entrenamiento. El ajuste alcanzó a 51 de los 2.000 productos. El RMSE oficial pasó de 26.662332 a 26.662442, un empeoramiento de 0.000110. Al duplicar el ajuste dio 26.662597 (descarte 821).
 
 Descarte 840 (ronda 582, Alberto Conesa, Presencial). La base r581_categoria daba el mismo peso total a cada categoría al estimar la corrección promocional. Igualar además la proporción de promociones entre los países de cada categoría llevó el RMSE oficial de 26.659944 a 26.660050, un empeoramiento de 0.000106. Al igualar por canal se obtuvo 26.659984 (descarte 841).
+
+Descarte 860 (ronda 596, Alberto Conesa, Presencial). La entrega r594_cuarenta usaba el percentil 75 del descuento de entrenamiento como umbral y aplicaba el 40 % de la corrección. Bajar el umbral al percentil 65 llevó el RMSE oficial de 26.657224 a 26.660308. Subirlo al percentil 85 en la misma ronda dio 26.656017.
