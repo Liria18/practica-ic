@@ -8,6 +8,16 @@ Cada vez que un modelo sustituye al anterior se añade una fila (la más recient
 | 2026-11-25 | Grupo | Mezcla 0.85 Splines (log price, smearing por marca) + 0.15 LightGBM (log price) | 52.297 | -0,084 respecto a 52.381 |
 | 2026-12-01 | Irene | Mezcla 0.30 Splines log + 0.45 GLM Gamma splines (selección de variables) + 0.25 LightGBM aditivo x5 semillas, variable verano_promo; Optuna y CV repetida (gana en 6/6 particiones) | 52.203 | -0,094 respecto a 52.297 |
 
+## Alberto Conesa v2 · Presencial
+
+| Referencia | RMSE web | Estado |
+|---|---:|---|
+| Modelo de partida del grupo | 55,463014 | Referencia v2 |
+| h195 · Gamma con 25 nudos, alpha 0,029 y tolerancia 0,012 | 55,042128 | Código en la rama v2 y CSV reproducido |
+| h225 · Gamma con límite de nueve iteraciones y tolerancia 1e-8 | 55,040693 | Medido en la web, pendiente de reproducción y publicación como modelo |
+
+[Registro de configuraciones, comparaciones y commits](documentacion/BITACORA_ALBERTO_CONESA_V2.md).
+
 ## Experimentos en Presencial
 
 Hitos de la [bitácora de Alberto Conesa](BITACORA.md) sobre los mismos 2.000 productos del test. La mejora indica cuánto bajó el RMSE web desde el hito anterior de esta tabla.

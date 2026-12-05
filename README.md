@@ -14,6 +14,10 @@ Modelo de regresión que predice `price` de productos de e-commerce. Métrica: *
 
 El historial de modelos que han ido sustituyendo al anterior está en [HISTORIAL.md](HISTORIAL.md).
 
+### Alberto Conesa v2 · ajuste exclusivo de hiperparámetros
+
+En la rama v2, el modelo de partida obtuvo 55,463014 en Presencial. La configuración publicada h195 alcanzó **55,042128**. La mejor entrega medida fue h225 (**55,040693**), pendiente de reproducir y publicar como modelo. [Hiperparámetros, resultados de los 227 ensayos y reproducción](documentacion/BITACORA_ALBERTO_CONESA_V2.md).
+
 ### Resultado de Alberto en el evaluador web
 
 | | |

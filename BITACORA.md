@@ -1,5 +1,7 @@
 # Bitácora de modelos (Alberto Conesa e Irene Yago)
 
+La etapa **Alberto Conesa v2** tiene su propio registro de los ensayos con predicciones directas del modelo. [Bitácora de hiperparámetros y resultados en Presencial](documentacion/BITACORA_ALBERTO_CONESA_V2.md).
+
 ## 30 de noviembre de 2026
 
 **Mejor RMSE oficial: 54,108290.** El evaluador publicó el resultado en modalidad **Presencial** para los 2.000 productos del test. El objetivo de la siguiente ronda es mejorar esta referencia y el objetivo de la práctica que perseguimos es bajar de 50.
