@@ -3,7 +3,7 @@
 - add_features(df): crea variables nuevas a partir de las originales.
 - build_preprocessor(...): ColumnTransformer que imputa, escala y codifica.
 
-Las decisiones están justificadas en notebooks/02_preprocesado.ipynb.
+El preprocesado se conserva desde el modelo de partida del grupo.
 """
 import numpy as np
 import pandas as pd

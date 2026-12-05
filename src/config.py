@@ -4,7 +4,7 @@ Todo el grupo importa de aquí para que los resultados sean reproducibles.
 """
 from pathlib import Path
 
-# Carpeta raíz del repositorio (la que contiene src/, data/, notebooks/...)
+# Carpeta raíz del repositorio
 ROOT = Path(__file__).resolve().parents[1]
 DATA_RAW = ROOT / "data" / "raw"
 SUBMISSIONS = ROOT / "submissions"

@@ -1,4 +1,4 @@
-"""Catálogo de modelos y utilidades de validación cruzada.
+"""Componentes del modelo v2 y utilidades de validación cruzada.
 
 Todos los modelos son Pipelines completos (preprocesado + estimador), así el
 preprocesado se ajusta solo con los datos de entrenamiento de cada fold y no
@@ -8,9 +8,8 @@ import numpy as np
 import pandas as pd
 from lightgbm import LGBMRegressor
 from sklearn.base import BaseEstimator, RegressorMixin, clone
-from sklearn.ensemble import HistGradientBoostingRegressor, RandomForestRegressor
 from sklearn.compose import ColumnTransformer
-from sklearn.linear_model import GammaRegressor, LinearRegression, PoissonRegressor, Ridge
+from sklearn.linear_model import GammaRegressor, PoissonRegressor, Ridge
 from sklearn.model_selection import KFold, cross_val_predict
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
@@ -43,23 +42,6 @@ class LogTargetRegressor(BaseEstimator, RegressorMixin):
 
     def predict(self, X):
         return np.exp(self.regressor_.predict(X)) * self.factor_
-
-
-class MezclaRegressor(BaseEstimator, RegressorMixin):
-    """Media ponderada de dos modelos: peso*modelo_a + (1-peso)*modelo_b."""
-
-    def __init__(self, modelo_a=None, modelo_b=None, peso=0.5):
-        self.modelo_a = modelo_a
-        self.modelo_b = modelo_b
-        self.peso = peso
-
-    def fit(self, X, y):
-        self.a_ = clone(self.modelo_a).fit(X, y)
-        self.b_ = clone(self.modelo_b).fit(X, y)
-        return self
-
-    def predict(self, X):
-        return self.peso * self.a_.predict(X) + (1 - self.peso) * self.b_.predict(X)
 
 
 class SplineLogRegressor(BaseEstimator, RegressorMixin):
@@ -104,11 +86,6 @@ class SplineLogRegressor(BaseEstimator, RegressorMixin):
 def spline_log(n_knots=5, alpha=0.3, smearing="brand"):
     """Modelo aditivo (Ridge + splines) sobre log(price) con smearing por marca."""
     return SplineLogRegressor(n_knots=n_knots, alpha=alpha, smearing=smearing)
-
-
-def ridge_log(alpha=1.0):
-    """Ridge con one-hot y escalado, sobre log(price) con corrección de smearing."""
-    return LogTargetRegressor(Pipeline([("prep", build_preprocessor()), ("model", Ridge(alpha=alpha))]))
 
 
 def lgbm_log(extra_numericas=(), **params):
@@ -203,22 +180,6 @@ def lgbm_log_smearing_variable(**params):
     return LogTargetSmearingVariable(lgbm_log(extra_numericas=("verano_promo",), **params).regressor)
 
 
-def get_models() -> dict:
-    """Modelos candidatos que se comparan en notebooks/03_modelos.ipynb."""
-    arbol = build_preprocessor(escalar=False, onehot=False)
-    return {
-        "LinearRegression": Pipeline([("prep", build_preprocessor()), ("model", LinearRegression())]),
-        "Ridge": Pipeline([("prep", build_preprocessor()), ("model", Ridge(alpha=1.0))]),
-        "Ridge (log price)": ridge_log(),
-        "RandomForest": Pipeline([("prep", arbol), ("model", RandomForestRegressor(
-            n_estimators=300, min_samples_leaf=3, random_state=RANDOM_STATE, n_jobs=1))]),
-        "HistGradientBoosting": Pipeline([("prep", arbol), ("model", HistGradientBoostingRegressor(
-            random_state=RANDOM_STATE))]),
-        "LightGBM (log price)": lgbm_log(),
-        "Splines (log price)": spline_log(),
-    }
-
-
 def get_cv() -> KFold:
     """KFold de 5 particiones con barajado y semilla fija (igual para todos)."""
     return KFold(n_splits=N_FOLDS, shuffle=True, random_state=RANDOM_STATE)
@@ -234,13 +195,3 @@ def evaluar_cv(modelo, X, y, cv=None):
     oof = cross_val_predict(modelo, X, y, cv=cv)
     por_fold = [rmse(y.iloc[val], oof[val]) for _, val in cv.split(X)]
     return np.array(por_fold), oof
-
-
-def comparar_modelos(modelos: dict, X, y) -> pd.DataFrame:
-    """Tabla con RMSE medio y desviación en CV para cada modelo."""
-    filas = []
-    for nombre, modelo in modelos.items():
-        por_fold, _ = evaluar_cv(modelo, X, y)
-        filas.append({"modelo": nombre, "rmse_cv": por_fold.mean(), "std": por_fold.std()})
-        print(f"{nombre:<25} RMSE CV = {por_fold.mean():.3f} ± {por_fold.std():.3f}")
-    return pd.DataFrame(filas).sort_values("rmse_cv").reset_index(drop=True)
