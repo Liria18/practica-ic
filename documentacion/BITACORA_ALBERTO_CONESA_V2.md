@@ -1,8 +1,8 @@
 # Bitácora de Alberto Conesa v2
 
-**Mejor RMSE oficial confirmado: 55,040693 (h225). Mejor configuración publicada y reproducida: 55,042128 (h195).** El objetivo vigente es bajar de 54,9999 en modalidad **Presencial**. La rama de trabajo es `codex/alberto-conesa-v2`. Este registro recoge los resultados disponibles a la pausa del trabajo y se documentó el 5 de diciembre de 2026.
+**La configuración de referencia en `main` es h225. Obtuvo 55,040693 de RMSE en Presencial y se reprodujo byte por byte al volver a entrenarla.** La serie se desarrolló en `codex/alberto-conesa-v2`. Este registro recoge los resultados disponibles al 5 de diciembre de 2026.
 
-La etapa anterior bajo el nombre **Alberto Conesa** incluía ajustes directos sobre entregas previas. En la ronda 200 llegó a 54,108290. Su [bitácora del grupo](../BITACORA.md) y el [registro posterior de la rama histórica](https://github.com/Liria18/practica-ic/blob/37654fa/BITACORA.md) documentan ese procedimiento. La serie v2 comenzó desde el modelo entrenable del grupo.
+La serie v2 comenzó desde el modelo entrenable del grupo. Los retoques sobre CSV de la etapa previa se conservan en el [archivo anterior a v2](https://github.com/Liria18/practica-ic/tree/archivo/main-anterior-a-v2) y en su [bitácora histórica ampliada](https://github.com/Liria18/practica-ic/blob/37654fa/BITACORA.md).
 
 ## Punto de partida y método
 
@@ -11,11 +11,11 @@ La etapa anterior bajo el nombre **Alberto Conesa** incluía ajustes directos so
 | CSV original del alumno | 176,930803 | Copia de `submission (1).csv` con separador de comas. Se verificó la igualdad de los 2.000 identificadores, sus predicciones y su orden. |
 | Modelo original del grupo | 55,463014 | Primer entrenamiento v2 con los hiperparámetros del [commit de partida fb60764](https://github.com/Liria18/practica-ic/commit/fb607647674e70cf2fc5cfc0b8645a34da0c8d64). Referencia para calcular las mejoras de modelo. |
 | h195 | 55,042128 | Mejora acumulada de 0,420886 sobre el modelo original. Código publicado y CSV reproducido byte por byte. |
-| h225 | 55,040693 | Mejora acumulada de 0,422321 sobre el modelo original. Puntuación confirmada en la web. Falta reproducir el archivo y publicar la configuración. |
+| h225 | 55,040693 | Mejora acumulada de 0,422321 sobre el modelo original. CSV reproducido byte por byte con el modelo que se incorporó a `main`. |
 
 Se entrenó con `train-1 (2).csv` (8.000 productos con precio) y se predijo sobre `test-1 (1).csv` (2.000 productos). Los archivos de la rama `data/raw/train.csv` y `data/raw/test.csv` coincidían byte por byte con esos originales. Cada entrega v2 contiene la salida directa de `predict` en el orden del test. El archivo `test2.csv` quedó fuera del proceso.
 
-La mezcla se mantuvo en 30 % de splines sobre el logaritmo del precio, 45 % de GLM Gamma y 25 % de LightGBM con cinco semillas (0 a 4). Se conservaron los datos, las variables, los pasos de preprocesamiento y los pesos. Los cambios afectaron a hiperparámetros de los estimadores y sus transformadores de splines. Las predicciones se subieron como **Alberto Conesa v2**. El RMSE del evaluador guio la elección entre configuraciones. Las diferencias de este registro miden rendimiento en ese mismo conjunto de prueba. En esta serie no se midió la generalización de cada variante en un conjunto independiente. El 52,203 de validación cruzada citado en el README corresponde al modelo de partida del grupo.
+La mezcla se mantuvo en 30 % de splines sobre el logaritmo del precio, 45 % de GLM Gamma y 25 % de LightGBM con cinco semillas (0 a 4). Se conservaron los datos, las variables, los pasos de preprocesamiento y los pesos. Los cambios afectaron a hiperparámetros de los estimadores y sus transformadores de splines. Las predicciones se subieron como **Alberto Conesa v2**. El RMSE del evaluador guio la elección entre configuraciones. Las diferencias de este registro miden rendimiento en ese mismo conjunto de prueba. En esta serie no se midió la generalización de cada variante en un conjunto independiente. La validación cruzada publicada para el modelo de partida dio 52,203. Al promover h225 se ejecutó el mismo protocolo de cinco particiones sobre entrenamiento. Los RMSE fueron 57,876, 57,067, 50,286, 50,347 y 47,502, con media 52,615 y desviación 4,104.
 
 El primer objetivo, RMSE inferior a 60, se alcanzó con el modelo original. Después se trabajó con un objetivo inferior a 50 y el usuario lo revisó a **54,9999**. Desde h225 se requiere una reducción **superior a 0,040793** para cruzar ese umbral.
 
@@ -50,27 +50,29 @@ La mejora se calcula frente al hito publicado inmediatamente anterior. Cada enla
 | h140 | LightGBM `n_estimators=1250` | 55,088097 | 0,019021 | [afdf3f3](https://github.com/Liria18/practica-ic/commit/afdf3f3c2ab889b720e86a0b4286ffe84a42b02c) |
 | h185 | Gamma `tol=0.012` | 55,052603 | 0,035494 | [6d029dd](https://github.com/Liria18/practica-ic/commit/6d029dd0997f0b85449ed58fbe4ccc9e716d1939) |
 | h195 | Gamma `alpha=0.029` | 55,042128 | 0,010475 | [7859a7b](https://github.com/Liria18/practica-ic/commit/7859a7b5f49e0e8380215937421725426d9bcaa0) |
+| h225 | Gamma `max_iter=9`, `tol=1e-8` | 55,040693 | 0,001435 | [b83a14b](https://github.com/Liria18/practica-ic/commit/b83a14be385f9e05fa813ffd42a02b1db358d832) |
 
 ## Reproducción y relevo
 
-Desde la raíz de la rama, con los datos originales del repositorio y las dependencias de `requirements.txt`, este comando reproduce h195 en el [commit 7859a7b](https://github.com/Liria18/practica-ic/commit/7859a7b5f49e0e8380215937421725426d9bcaa0). El nombre elegido da lugar a un CSV nuevo para el relevo.
+Desde la raíz de `main`, instala las dependencias y genera las predicciones directas de h225.
 
 ```bash
-python -m src.train Alberto_Conesa_v2_relevo_h195 --modelo grupo
+python -m pip install -r requirements.txt
+python -m src.train
 ```
 
-Entorno local comprobado al documentar el relevo: Python 3.13.15, scikit-learn 1.9.1, LightGBM 4.7.0 y pandas 3.0.6.
+El comando escribe `submissions/submission_Alberto_Conesa_v2.csv`. El modelo Gamma alcanza el límite de nueve iteraciones y scikit-learn muestra un aviso de convergencia. Ese límite forma parte de h225.
 
-La salida es `submissions/submission_Alberto_Conesa_v2_relevo_h195.csv`. Estas huellas SHA-256 identifican los archivos de la sesión. La coincidencia byte por byte se comprobó en el entorno original para h195.
+Entorno de reproducción: Windows con Python 3.13.15, NumPy 2.5.3, SciPy 1.18.1, scikit-learn 1.9.1, LightGBM 4.7.0 y pandas 3.0.6. Las huellas corresponden a los bytes de los CSV en ese entorno (finales de línea CRLF). Se comprobó la coincidencia del archivo regenerado con la entrega evaluada de h225. La configuración de h195 sigue disponible en el [commit 7859a7b](https://github.com/Liria18/practica-ic/commit/7859a7b5f49e0e8380215937421725426d9bcaa0).
 
 | Archivo | SHA-256 |
 |---|---|
 | Entrenamiento | `66911ba43f4dcfb0ee07da13a06f5a096efa11605d54c02a267e2f3234a0329c` |
 | Test | `c376b23fce5999f0810817bf29405e2443e938efe12e10fdc90218a99dc2147d` |
 | Entrega h195 | `fafb2d38a93a0fd01a1cb277288114333134d27e297557d3c83a2b10c507bbe4` |
-| Entrega local h225, pendiente de reproducción | `7955319112e20407fae91094fe0e7cfc00bdce205435822f2c21a13f0cf4c0d4` |
+| Entrega h225 reproducida | `7955319112e20407fae91094fe0e7cfc00bdce205435822f2c21a13f0cf4c0d4` |
 
-Para reconstruir **h225**, partir de h195 y cambiar únicamente los parámetros de Gamma a `model__max_iter=9` y `model__tol=1e-8` en la llamada a `set_params` de `src/modelo.py`. Se mantiene `alpha=0.029`. Comparar la huella de las predicciones directas con la registrada antes de promover ese modelo. **h227** llegó a prepararse con once iteraciones y quedó sin puntuación confirmada.
+h225 conserva el valor de Gamma `alpha=0.029` de h195 y cambia su criterio de parada a `model__max_iter=9` y `model__tol=1e-8`. **h227** llegó a prepararse con once iteraciones y quedó sin puntuación confirmada.
 
 ## Registro de los 227 ensayos
 
@@ -470,7 +472,7 @@ Gamma tol
 
 ### h186–h196 · Gamma con tolerancia 0.012
 
-Base: **h185**. Con la nueva tolerancia, alpha 0.029 alcanzó el mejor resultado publicado de v2. Los valores próximos 0.025 y 0.034 quedaron a menos de 0,0004 puntos.
+Base: **h185**. Con la nueva tolerancia, alpha 0.029 alcanzó el mejor resultado de esa tanda. Los valores próximos 0.025 y 0.034 quedaron a menos de 0,0004 puntos.
 
 Gamma alpha
 
@@ -561,7 +563,7 @@ LightGBM top_rate, other_rate
 
 ### h223–h227 · Límite de iteraciones de Gamma
 
-Base: **h195**. Con el criterio de h195, Gamma acabó en ocho iteraciones. Al fijar una tolerancia estricta, nueve iteraciones mejoraron la marca web en 0,001435. h225 quedó pendiente de reproducción y publicación como modelo. La pausa dejó h227 sin RMSE confirmado.
+Base: **h195**. Con el criterio de h195, Gamma acabó en ocho iteraciones. Al fijar una tolerancia estricta, nueve iteraciones mejoraron la marca web en 0,001435. Al preparar el relevo se reprodujo el CSV de h225 y se incorporó la configuración a `main`. La pausa dejó h227 sin RMSE confirmado.
 
 Gamma max_iter, tol
 

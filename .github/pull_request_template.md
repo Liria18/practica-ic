@@ -1,21 +1,18 @@
-## Nuevo modelo
+## Hiperparámetros de Alberto Conesa v2
 
-<!-- En 1 a 3 frases: qué has cambiado y por qué crees que mejora. -->
+| Componente y parámetro | Valor en main | Valor propuesto |
+|---|---|---|
+| | | |
 
-## Resultado
+## Resultados
 
-<!-- Pega aquí la salida completa de `python -m src.evaluar`. -->
+| Medición | Referencia | Propuesta |
+|---|---:|---:|
+| RMSE web · Presencial | | |
+| RMSE CV · 5 particiones, si se ha medido | | |
 
-```
-```
+Indica la configuración de partida, el identificador de la entrega y qué se observó al cambiar los valores.
 
-- RMSE CV del modelo actual en `main`: 
-- RMSE CV de este PR: 
-
-## Comprobaciones
-
-- [ ] Mi RMSE CV es más bajo que el del README
-- [ ] He actualizado la tabla "Modelo actual" del README y he añadido una fila a `HISTORIAL.md`
-- [ ] No he cambiado `src/evaluar.py` ni `src/config.py`
-- [ ] `python -m src.train MiNombre` genera la submission sin errores
-- [ ] He hecho "Clear All Outputs" en los notebooks que haya tocado
+- [ ] La entrega se genera directamente con `python -m src.train` a partir de los CSV originales.
+- [ ] Los cambios del modelo se limitan a hiperparámetros y conservan variables, componentes, pesos y semillas.
+- [ ] El historial y la bitácora identifican la nueva referencia si procede.
