@@ -17,7 +17,7 @@ Se entrenó con `train-1 (2).csv` (8.000 productos con precio) y se predijo sobr
 
 La mezcla se mantuvo en 30 % de splines sobre el logaritmo del precio, 45 % de GLM Gamma y 25 % de LightGBM con cinco semillas (0 a 4). Se conservaron los datos, las variables, los pasos de preprocesamiento y los pesos. Los cambios afectaron a hiperparámetros de los estimadores y sus transformadores de splines. Las predicciones se subieron como **Alberto Conesa v2**. El RMSE del evaluador guio la elección entre configuraciones. Las diferencias de este registro miden rendimiento en ese mismo conjunto de prueba. En esta serie no se midió la generalización de cada variante en un conjunto independiente. La validación cruzada publicada para el modelo de partida dio 52,203. Al promover h225 se ejecutó el mismo protocolo de cinco particiones sobre entrenamiento. Los RMSE fueron 57,876, 57,067, 50,286, 50,347 y 47,502, con media 52,615 y desviación 4,104.
 
-El primer objetivo, RMSE inferior a 60, se alcanzó con el modelo original. Después se trabajó con un objetivo inferior a 50 y el usuario lo revisó a **54,9999**. Desde h225 se requiere una reducción **superior a 0,040793** para cruzar ese umbral.
+El primer objetivo, RMSE inferior a 60, se alcanzó con el modelo original. Después se trabajó con un objetivo inferior a 50, que después se fijó en **54,9999**. Desde h225 se requiere una reducción **superior a 0,040793** para cruzar ese umbral.
 
 ## Qué aprendimos
 
@@ -54,14 +54,13 @@ La mejora se calcula frente al hito publicado inmediatamente anterior. Cada enla
 
 ## Reproducción y relevo
 
-Desde la raíz de `main`, instala las dependencias y genera las predicciones directas de h225.
+Desde la raíz de `main`, instala las dependencias, abre `notebooks/informe_final.ipynb` y pulsa **Ejecutar todo**.
 
 ```bash
 python -m pip install -r requirements.txt
-python -m src.train
 ```
 
-El comando escribe `submissions/submission_Alberto_Conesa_v2.csv`. El modelo Gamma alcanza el límite de nueve iteraciones y scikit-learn muestra un aviso de convergencia. Ese límite forma parte de h225.
+El notebook escribe `submissions/submission_notebook.csv`. El modelo Gamma alcanza el límite de nueve iteraciones; el notebook oculta el aviso de convergencia de scikit-learn porque ese límite forma parte de h225. El código de h225 estaba antes en `src/` y se trasladó al notebook sin cambios: genera el mismo CSV (diferencia máxima 0,0) y obtiene el mismo RMSE en el evaluador (55,0407). En otros equipos la huella SHA-256 del CSV puede variar por diferencias mínimas en los últimos decimales, sin que cambie el RMSE.
 
 Entorno de reproducción: Windows con Python 3.13.15, NumPy 2.5.3, SciPy 1.18.1, scikit-learn 1.9.1, LightGBM 4.7.0 y pandas 3.0.6. Las huellas corresponden a los bytes de los CSV en ese entorno (finales de línea CRLF). Se comprobó la coincidencia del archivo regenerado con la entrega evaluada de h225. La configuración de h195 sigue disponible en el [commit 7859a7b](https://github.com/Liria18/practica-ic/commit/7859a7b5f49e0e8380215937421725426d9bcaa0).
 
