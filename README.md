@@ -1,37 +1,50 @@
 # Práctica 1 · Predicción del precio de productos
 
-**La rama principal `main` contiene Alberto Conesa v2.** El punto de partida para continuar es **h225**, con **55,040693 de RMSE** en el evaluador de la práctica, modalidad **Presencial**, sobre los 2.000 productos de `test-1`.
+Práctica de **Ingeniería del Conocimiento** (Grado en Ingeniería Informática). Se predice el precio (`price`) de productos de un e-commerce a partir de 14 variables de catálogo y de mercado.
 
-## Modelo actual
+**Grupo:** Jose, Irene, Alberto, Pablo y Juan.
 
-| Referencia | Hiperparámetros | RMSE en Presencial |
-|---|---|---:|
-| Modelo de partida del grupo | Configuración inicial de Irene | 55,463014 |
-| h195 | Gamma con 25 nudos, `alpha=0.029` y `tol=0.012` | 55,042128 |
-| **h225** | Desde h195, Gamma con `max_iter=9` y `tol=1e-8` | **55,040693** |
+## Resultados
 
-El ajuste de hiperparámetros redujo el RMSE en **0,422321** respecto al modelo de partida. La mezcla original del grupo asigna un 30 % a Ridge con splines, un 45 % a Gamma y un 25 % a LightGBM con cinco semillas. V2 conserva esos componentes, sus variables y sus pesos. Cada entrega contiene las predicciones directas del modelo. El resultado web se utilizó para elegir entre configuraciones.
+| Medición | RMSE |
+|---|---:|
+| Validación cruzada (5 particiones, semilla 42) | 52,615 ± 4,104 |
+| Evaluador de la práctica (modalidad Presencial) | **55,0407** (1.º) |
 
-**Validación cruzada sobre entrenamiento.** Al ejecutar cinco particiones, h225 obtuvo **52,615 ± 4,104** de RMSE. El modelo de partida tenía **52,203** en el historial del grupo. La selección por RMSE web mejoró el resultado en Presencial y empeoró la media de validación cruzada en 0,412.
+El modelo es un ensamblado de **30 % Ridge con splines + 45 % GLM Gamma + 25 % LightGBM** (media de 5 semillas), con la configuración de hiperparámetros h225.
 
-## Cómo reproducir h225
+## Estructura del repositorio
 
-Desde la raíz de `main`, con Python 3.13 (versión comprobada en Windows, 3.13.15), ejecuta lo siguiente.
-
-```bash
-python -m pip install -r requirements.txt
-python -m src.train
+```
+├── data/raw/                      # Datos originales: train.csv, test.csv y submission_ejemplo.csv
+├── notebooks/informe_final.ipynb  # Informe y todo el código: EDA, preprocesado, modelos, CV y submission
+├── submissions/                   # Aquí se genera el CSV de entrega (no se sube a GitHub)
+├── documentacion/                 # Bitácora de los 227 ensayos de hiperparámetros
+├── HISTORIAL.md                   # Resumen de las mejoras del modelo
+└── requirements.txt               # Dependencias con versiones fijas
 ```
 
-El comando entrena con `data/raw/train.csv` y escribe `submissions/submission_Alberto_Conesa_v2.csv` en el orden de `data/raw/test.csv`. El aviso de convergencia de Gamma aparece al alcanzar las nueve iteraciones configuradas en h225. Para identificar la entrega en la web, usa **Alberto Conesa v2** y **Presencial**. [Evaluador de la práctica](https://ic2526p1.streamlit.app/).
+## Cómo ejecutarlo
 
-## Cómo continuar
+1. Instala Python 3.12 o 3.13 y crea un entorno virtual:
+   ```
+   python -m venv .venv
+   .venv\Scripts\activate        # Windows (en Linux/Mac: source .venv/bin/activate)
+   python -m pip install -r requirements.txt
+   ```
+2. Abre `notebooks/informe_final.ipynb` en VS Code o Jupyter y selecciona el kernel `.venv`.
+3. Pulsa **Ejecutar todo**. Tarda alrededor de un minuto.
 
-1. Crea una rama desde `main` y modifica solo los valores de los hiperparámetros en `src/modelo.py`. Conserva los CSV originales, las variables, los componentes, los pesos y las semillas.
-2. Genera un archivo con nombre propio, por ejemplo con `python -m src.train Alberto_Conesa_v2_siguiente`. Usa la salida directa de ese comando para la evaluación presencial.
-3. Para medir también la validación cruzada sobre entrenamiento, ejecuta `python -m src.evaluar`. Usa cinco particiones y semilla 42. Al comparar dos RMSE, indica siempre si ambos proceden de la web o si ambos proceden de validación cruzada.
-4. Si propones un cambio para `main`, incluye en el PR los valores anteriores y nuevos, la referencia con la que comparaste y el resultado. [Historial de mejoras](HISTORIAL.md) · [Bitácora de los 227 ensayos](documentacion/BITACORA_ALBERTO_CONESA_V2.md).
+El notebook muestra el EDA, calcula la validación cruzada (52,615) y genera `submissions/submission_notebook.csv` con las columnas `id` y `prediction` para los 2.000 productos de test. Para entregarlo, renómbralo a `submission_NombreAlumno.csv`.
 
-## Archivo anterior a Alberto Conesa v2
+## Cómo contribuir
 
-El antiguo `main`, con sus cuadernos, informes, scripts de ajuste sobre entregas y CSV históricos, se conserva en una rama de archivo. Esos resultados pertenecen a la etapa anterior. [Consultar el antiguo main](https://github.com/Liria18/practica-ic/tree/archivo/main-anterior-a-v2).
+1. Crea una rama desde `main`.
+2. Haz los cambios en `notebooks/informe_final.ipynb` y ejecútalo entero con **Ejecutar todo**.
+3. Abre un pull request con la CV y el RMSE del evaluador antes y después del cambio. Un compañero lo revisa antes de fusionarlo.
+
+## Documentación
+
+- [Historial de mejoras del modelo](HISTORIAL.md)
+- [Bitácora de los 227 ensayos de hiperparámetros](documentacion/BITACORA_ALBERTO_CONESA_V2.md)
+- [Evaluador de la práctica](https://ic2526p1.streamlit.app/)

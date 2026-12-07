@@ -25,6 +25,3 @@ La serie parte del modelo del grupo (RMSE presencial 55,463014) y conserva la ar
 
 La validación cruzada de h225 sobre entrenamiento dio **52,615 ± 4,104** en cinco particiones. La puntuación presencial se obtuvo sobre los 2.000 productos de test. [Parámetros de las 227 pruebas, descartes y reproducción](documentacion/BITACORA_ALBERTO_CONESA_V2.md).
 
-## Archivo anterior a v2
-
-El historial previo conserva las contribuciones del grupo y los resultados de las antiguas rondas de ajustes sobre CSV. [Leer el historial del antiguo main](https://github.com/Liria18/practica-ic/blob/archivo/main-anterior-a-v2/HISTORIAL.md).

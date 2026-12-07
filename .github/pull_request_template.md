@@ -1,18 +1,16 @@
-## Hiperparámetros de Alberto Conesa v2
-
-| Componente y parámetro | Valor en main | Valor propuesto |
-|---|---|---|
-| | | |
+## Qué cambia
+<!-- Describe el cambio: qué archivos y por qué. -->
 
 ## Resultados
+<!-- Rellénalo si el cambio afecta al modelo. Si solo cambia documentación, escribe "No afecta al modelo". -->
 
-| Medición | Referencia | Propuesta |
+| Medición | Antes (main) | Después |
 |---|---:|---:|
-| RMSE web · Presencial | | |
-| RMSE CV · 5 particiones, si se ha medido | | |
+| RMSE CV · 5 particiones (notebook) | | |
+| RMSE evaluador · Presencial | | |
 
-Indica la configuración de partida, el identificador de la entrega y qué se observó al cambiar los valores.
-
-- [ ] La entrega se genera directamente con `python -m src.train` a partir de los CSV originales.
-- [ ] Los cambios del modelo se limitan a hiperparámetros y conservan variables, componentes, pesos y semillas.
-- [ ] El historial y la bitácora identifican la nueva referencia si procede.
+## Comprobaciones
+- [ ] He ejecutado `notebooks/informe_final.ipynb` entero con **Ejecutar todo** sin errores.
+- [ ] El notebook se ha guardado con las salidas.
+- [ ] Si cambia el modelo, he actualizado `HISTORIAL.md` y la bitácora.
+- [ ] Si cambia cómo se usa el repositorio, he actualizado el `README.md`.
